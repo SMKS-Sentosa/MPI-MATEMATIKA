@@ -7,6 +7,8 @@
   <meta name="description" content="Media pembelajaran interaktif Sistem Pertidaksamaan Linear Dua Variabel (SPtLDV) untuk kelas XI SMK.">
   <meta name="theme-color" content="#F0643A">
   <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap">
@@ -50,7 +52,13 @@
   <script src="js/screens/model.js"></script>
   <script src="js/screens/lab.js"></script>
   <script src="js/screens/tafsir.js"></script>
+  <script src="js/screens/lkpd.js"></script>
   <script src="js/screens/evaluasi.js"></script>
-  <script>MPI.start();</script>
+  <script>
+    MPI.start();
+    if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+      window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+    }
+  </script>
 </body>
 </html>

@@ -310,7 +310,7 @@ window.MPI = window.MPI || {};
       const g = el('g', { class: 'pt' }, this.gPts);
       const color = opt.color || '#F0643A';
       let ring = null;
-      if (opt.ping) ring = el('circle', { r: 9, fill: 'none', stroke: color, 'stroke-width': 3, class: 'ping' }, g);
+      if (opt.ping) ring = el('circle', { r: 9, fill: 'none', stroke: color, 'stroke-width': 3, class: 'ping', 'pointer-events': 'none' }, g);
       if (opt.draggable) {
         g.setAttribute('data-drag', '1');
         el('circle', { r: 22, fill: color, 'fill-opacity': 0.12 }, g); // area sentuh besar
@@ -318,7 +318,7 @@ window.MPI = window.MPI || {};
       const dot = el('circle', { r: opt.r || 7, fill: color, stroke: '#fff', 'stroke-width': 2.5 }, g);
       let lab = null;
       if (opt.label !== false) {
-        lab = el('text', { 'font-size': 12.5, 'font-weight': 900, fill: opt.labelColor || '#2A2540', 'paint-order': 'stroke', stroke: '#fff', 'stroke-width': 5, 'stroke-linejoin': 'round' }, g);
+        lab = el('text', { 'pointer-events': 'none', 'font-size': 12.5, 'font-weight': 900, fill: opt.labelColor || '#2A2540', 'paint-order': 'stroke', stroke: '#fff', 'stroke-width': 5, 'stroke-linejoin': 'round' }, g);
       }
       const P = { g, dot, x, y, opt, drag: !!opt.draggable };
       P.set = (nx, ny) => {

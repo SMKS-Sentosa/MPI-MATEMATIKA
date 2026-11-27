@@ -129,7 +129,23 @@ window.MPI = window.MPI || {};
     requestAnimationFrame(() => { bg.classList.add('open'); dr.classList.add('open'); });
   }
 
+  /* menu tambahan di laci peta belajar */
+  M.extraMenu = function (close) {
+    const big = h('button', { class: 'btn btn-ghost btn-sm' }, document.body.classList.contains('big') ? 'A− Teks normal' : 'A+ Perbesar teks');
+    big.onclick = () => { document.body.classList.toggle('big'); S.big = document.body.classList.contains('big'); M.save(); close(); };
+    const reset = h('button', { class: 'btn btn-ghost btn-sm' }, '🗑️ Mulai dari awal');
+    reset.onclick = () => {
+      if (!confirm('Hapus semua progres belajar di perangkat ini dan mulai dari awal?')) return;
+      M.store.clear(); location.hash = ''; location.reload();
+    };
+    return h('div', { style: { marginTop: '18px' } },
+      h('h4', null, '⚙️ Pengaturan'),
+      h('div', { class: 'row' }, big, M.speak ? M.ttsToggle() : null, reset),
+      h('p', { class: 'small', style: { marginTop: '14px' } }, h('a', { href: 'guru.html' }, '👩‍🏫 Masuk Mode Guru')));
+  };
+
   M.start = function () {
+    if (S.big) document.body.classList.add('big');
     document.getElementById('btnPrev').onclick = () => go(cur - 1);
     document.getElementById('btnNext').onclick = () => {
       const def = list[cur];
