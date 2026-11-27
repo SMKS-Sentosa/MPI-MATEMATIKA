@@ -23,7 +23,8 @@
     const p = M.state.profile || {};
     add('SMKS Sentosa · LKPD Digital Sistem Pertidaksamaan Linear Dua Variabel', 26, 800, '#0B6F66');
     add(C.title, 46, 900);
-    add(`Kelompok ${p.kelompok || '-'} · ${p.kelas || '-'} · dikirim oleh ${p.nama || '-'}`, 26, 700, '#6E6787', 24);
+    add(`Kelompok ${p.kelompok || '-'} · ${p.kelas || '-'} · dikirim oleh ${p.nama || '-'}`, 26, 700, '#6E6787', 6);
+    add(`Guru: ${M.SEKOLAH.guru}`, 24, 700, '#6E6787', 24);
     add('1. Variabel', 32, 900, '#2A2540');
     add(`x = ${C.vars[0]},  y = ${C.vars[1]}`, 28);
     add('2. Model matematika', 32, 900);

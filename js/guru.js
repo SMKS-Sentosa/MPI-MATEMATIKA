@@ -50,16 +50,16 @@
   }
 
   function app() {
-    const tabs = [['present', '📽️ Presentasi'], ['rekap', '📊 Rekap Nilai'], ['kunci', '🔑 Kunci & Pembahasan'], ['panduan', '📖 Panduan']];
+    const tabs = [['present', '📽️ Presentasi'], ['rpp', '📑 Keselarasan RPP'], ['rekap', '📊 Rekap Nilai'], ['kunci', '🔑 Kunci & Pembahasan'], ['panduan', '📖 Panduan']];
     const bar = h('div', { class: 'tabs', role: 'tablist' });
     const body = h('div');
     root.append(h('div', { class: 'scr-head' }, h('span', { class: 'kicker' }, 'Mode Guru'), h('h2', null, 'Panel Guru 👩‍🏫'),
-      h('p', null, 'SMK · Matematika · Sistem Pertidaksamaan Linear Dua Variabel')), bar, body);
+      h('p', null, `${M.SEKOLAH.nama} · ${M.SEKOLAH.mapel} · Guru: ${M.SEKOLAH.guru}`)), bar, body);
     const show = id => {
       G.tab = id; save(G);
       bar.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.id === id));
       body.innerHTML = '';
-      ({ present, rekap, kunci, panduan })[id](body);
+      ({ present, rpp, rekap, kunci, panduan })[id](body);
     };
     tabs.forEach(([id, t]) => bar.appendChild(h('button', { 'data-id': id, role: 'tab', onclick: () => show(id) }, t)));
     show(G.tab || 'present');
@@ -178,6 +178,72 @@
     sec('📝 Tes Awal (5 soal)', M.PRE);
     sec('🏁 Evaluasi (10 soal)', M.POST);
     if (M.DIAG) sec('🩺 Kuis Prasyarat', M.DIAG);
+  }
+
+  /* ---------- keselarasan RPP ---------- */
+  function rpp(host) {
+    const S = M.SEKOLAH;
+    const tbl = (head, rows) => h('div', { class: 'scroll-x' }, h('table', { class: 'tbl rpp-tbl' },
+      h('thead', null, h('tr', null, head.map(t => h('th', null, t)))),
+      h('tbody', null, rows.map(r => h('tr', null, r.map(c => h('td', { html: c })))))));
+    host.appendChild(M.card('🏫', 'Identitas',
+      tbl(['Komponen', 'Keterangan'], [
+        ['Satuan pendidikan', `${S.nama} (${S.lokasi})`], ['Guru mata pelajaran', `<b>${S.guru}</b>`],
+        ['Mata pelajaran', S.mapel], ['Kelas', S.kelas], ['Materi', S.materi], ['Alokasi waktu', S.waktu],
+        ['Model pembelajaran', S.model], ['Program', S.program],
+        ['Acuan CP', 'Keputusan Kepala BSKAP Nomor 046/H/KR/2025, Matematika Fase E, elemen Aljabar dan Fungsi']
+      ])));
+    host.appendChild(M.card('🎯', 'Tujuan & Indikator Pembelajaran',
+      h('p', { html: '<b>TP:</b> Peserta didik mampu menentukan solusi dari sistem pertidaksamaan linear dua variabel secara grafik serta menggunakannya untuk menyelesaikan permasalahan kontekstual.' }),
+      tbl(['Indikator RPP', 'Aktivitas di MPI', 'Soal evaluasi'], [
+        ['1. Mengidentifikasi variabel dan informasi numerik', 'Level 4: menandai informasi penting, menentukan variabel, menyusun tabel', 'Soal 1–2'],
+        ['2. Mengubah permasalahan menjadi model SPtLDV', 'Level 4: menyusun dan menyederhanakan model', 'Soal 3–4'],
+        ['3. Menggambar garis batas pada bidang Kartesius', 'Level 5: titik potong sumbu, mengetuk titik, garis penuh/putus-putus', 'Soal 5–6'],
+        ['4. Menentukan daerah penyelesaian secara grafik', 'Level 5: uji titik, arsiran, irisan daerah penyelesaian, titik pojok', 'Soal 7–8'],
+        ['5. Menafsirkan daerah penyelesaian sesuai konteks', 'Level 6 dan LKPD: menguji rencana produksi/layanan, menulis kesimpulan', 'Soal 9–10']
+      ])));
+    host.appendChild(M.card('📚', 'Materi Pembelajaran (Bagian D)',
+      tbl(['Materi RPP', 'Di MPI'], [
+        ['1. Pengertian SPtLDV', 'Level 3, kartu 1 dan 5'], ['2. Bentuk umum PtLDV', 'Level 3, kartu 2'],
+        ['3. Menggambar garis batas', 'Level 3 kartu 3, Level 5 langkah 1–3'],
+        ['4. Menentukan daerah penyelesaian dengan metode grafik', 'Level 3 kartu 4–5, Level 5 langkah 4–6'],
+        ['5. Penerapan SPtLDV dalam permasalahan kontekstual', 'Level 2, 4, 6, 7 (konteks kesehatan: farmasi, klinik, laboratorium, distribusi obat)']
+      ])));
+    host.appendChild(M.card('🧩', 'Langkah Pembelajaran PBL (Bagian F)',
+      tbl(['Kegiatan RPP', 'Waktu', 'Level MPI'], [
+        ['<b>Pendahuluan:</b> kesiapan, tujuan, pertanyaan pemantik tentang bahan dan kapasitas produksi', '10 menit', '0 Beranda · 1 Cek Kesiapan · 2 Pemantik Masalah'],
+        ['<b>Inti (memahami):</b> mengamati masalah, konsep variabel, model, dan grafik', '65 menit', '3 Konsep Dasar'],
+        ['<b>Inti (mengaplikasi):</b> menyusun model, menggambar garis batas, menentukan DP', '', '4 Dari Cerita ke Model · 5 Lab Grafik'],
+        ['<b>Inti (merefleksi):</b> menjelaskan makna DP, kerja kelompok, presentasi, penguatan guru', '', '6 Tafsirkan Hasil · 7 LKPD Kelompok'],
+        ['<b>Penutup:</b> kesimpulan, evaluasi singkat, refleksi, tindak lanjut', '15 menit', '8 Evaluasi · 9 Refleksi & Tindak Lanjut']
+      ])));
+    host.appendChild(M.card('📝', 'Asesmen (Bagian E & H)',
+      tbl(['Asesmen RPP', 'Di MPI'], [
+        ['<b>Diagnostik:</b> persamaan linear dua variabel, koordinat Kartesius, operasi hitung', 'Level 1: 4 soal prasyarat dengan umpan balik, lalu <i>Pojok Ingat Lagi</i> bila belum siap'],
+        ['<b>Formatif:</b> kuis, tanya jawab, pengamatan menyusun model dan menggambar grafik', 'Pemeriksaan langsung di setiap langkah Level 3–7; tanya jawab dan pengamatan oleh guru'],
+        ['<b>Sumatif:</b> tes tertulis dan penyelesaian masalah kontekstual', 'Level 8: 10 soal format AKM, nilai per 5 indikator penilaian, kode hasil untuk rekap guru'],
+        ['<b>Indikator penilaian</b> (5 butir)', 'Sama dengan 5 indikator; setiap indikator diwakili 2 soal evaluasi']
+      ])));
+    host.appendChild(M.card('🔁', 'Tindak Lanjut (Bagian I)',
+      tbl(['RPP', 'Di MPI'], [
+        ['<b>Remedial:</b> koordinat, menggambar garis, daerah penyelesaian sederhana', 'Level 9 otomatis untuk nilai &lt; KKM: latihan khusus indikator yang belum tuntas dan Pojok Ingat Lagi'],
+        ['<b>Pengayaan:</b> masalah kontekstual lebih kompleks dengan beberapa batasan', 'Level 9 otomatis untuk nilai ≥ KKM: tiga batasan sekaligus dan titik pojok']
+      ])));
+    host.appendChild(M.card('🛠️', 'Media & Sumber Belajar (Bagian G)',
+      tbl(['RPP', 'Di MPI'], [
+        ['Papan tulis dan spidol', 'Mode Presentasi untuk proyektor'],
+        ['Lembar Kerja Peserta Didik (LKPD)', 'Level 7: LKPD digital kelompok, bisa diunduh sebagai gambar'],
+        ['Kertas grafik / bidang Kartesius', 'Bidang Kartesius interaktif yang bisa disentuh'],
+        ['Kalkulator sederhana', 'Tetap boleh dipakai siswa; perhitungan uji titik ditampilkan langsung'],
+        ['Permasalahan kontekstual kehidupan sehari-hari dan dunia kerja', 'Konteks dunia kerja bidang kesehatan']
+      ])));
+    host.appendChild(M.card('ℹ️', 'Catatan Pengembangan',
+      h('ul', null,
+        h('li', { html: '<b>Tes awal</b> (5 soal) ditambahkan di Level 1 untuk mengukur peningkatan numerasi, sesuai bagian <i>Hasil yang Diharapkan</i>. Soalnya setara dengan soal evaluasi per indikator.' }),
+        h('li', { html: '<b>Pengayaan</b> memuat pengantar nilai optimum (keuntungan terbesar) sebagai jembatan ke materi Program Linear.' }),
+        h('li', { html: '<b>Konteks</b> disesuaikan dengan jurusan kesehatan di SMKS Sentosa.' }),
+        h('li', { html: 'Semua level terbuka. Guru mengarahkan siswa mengikuti urutan Level 1–9 sesuai langkah pembelajaran.' }),
+        h('li', { html: 'Tanya jawab, presentasi kelompok, serta penguatan dan koreksi dilakukan langsung oleh guru di kelas.' }))));
   }
 
   /* ---------- panduan ---------- */

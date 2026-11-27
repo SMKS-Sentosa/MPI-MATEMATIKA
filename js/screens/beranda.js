@@ -13,7 +13,7 @@
       const hero = h('div', { class: 'hero' },
         h('div', null,
           h('div', { class: 'school' }, h('img', { src: 'icons/logo.png', alt: 'Logo SMKS Sentosa', width: 64, height: 64 }),
-            h('div', null, h('b', null, 'SMKS Sentosa'), h('span', null, 'Program Peningkatan Kompetensi Numerasi'))),
+            h('div', null, h('b', null, M.SEKOLAH.nama), h('span', null, 'Guru: ' + M.SEKOLAH.guru), h('span', null, 'Program Peningkatan Kompetensi Numerasi'))),
           h('span', { class: 'tag' }, '📐 Matematika · Kelas XI'),
           h('h1', { html: 'Unit Produksi <span>Farmasi</span>' }),
           h('p', { class: 'sub' }, 'Belajar Sistem Pertidaksamaan Linear Dua Variabel (SPtLDV) lewat masalah nyata di dunia kesehatan.'),

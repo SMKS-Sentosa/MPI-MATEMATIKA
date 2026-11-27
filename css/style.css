@@ -465,3 +465,7 @@ svg.graph { max-height: 62vh; }
 .school img { width: 64px; height: 64px; border-radius: 16px; background: #fff; object-fit: contain; box-shadow: var(--shadow); flex: none; }
 .school b { display: block; font-size: 1.15rem; font-weight: 900; line-height: 1.2; }
 .school span { display: block; font-size: .82rem; font-weight: 700; color: var(--muted); }
+.rpp-tbl td, .rpp-tbl th { text-align: left; vertical-align: top; }
+.rpp-tbl td:first-child { min-width: 160px; }
+.guru-page .brand { min-width: 0; overflow: hidden; }
+.guru-page .brand small { overflow: hidden; text-overflow: ellipsis; }

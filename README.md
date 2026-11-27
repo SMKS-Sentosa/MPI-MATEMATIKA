@@ -30,9 +30,12 @@ Fitur pendukung:
 
 ## Mode Guru
 
+Guru mata pelajaran: **Ima Saktiany, S.Pd., Gr.** (SMKS Sentosa)
+
 Buka `guru.html`. PIN bawaannya `1234`; ubah konstanta `PIN` di `js/guru.js`. PIN ini hanya penghalang ringan agar siswa tidak iseng membuka kunci jawaban, bukan pengamanan sungguhan.
 
 - **Presentasi:** membuka materi dalam mode guru (`index.html?guru`), cocok untuk proyektor.
+- **Keselarasan RPP:** tabel yang memetakan identitas, TP, indikator, materi, langkah PBL, asesmen, tindak lanjut, serta media RPP ke level-level MPI.
 - **Rekap Nilai:**
   1. Siswa mengirim *kode hasil* dari Level 8, misalnya lewat WhatsApp.
   2. Guru menempelkan kode-kode itu di halaman ini.

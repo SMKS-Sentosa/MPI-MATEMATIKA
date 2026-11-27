@@ -86,6 +86,18 @@ window.MPI = window.MPI || {};
     }
   };
 
+  M.SEKOLAH = {
+    nama: 'SMKS Sentosa',
+    lokasi: 'Cilawu, Garut',
+    guru: 'Ima Saktiany, S.Pd., Gr.',
+    mapel: 'Matematika',
+    kelas: 'XI',
+    materi: 'Sistem Pertidaksamaan Linear Dua Variabel (SPtLDV)',
+    waktu: '2 JP (2 × 45 menit)',
+    model: 'Problem Based Learning (PBL)',
+    program: 'Peningkatan Kompetensi Numerasi berdasarkan Rapor Pendidikan'
+  };
+
   M.NONNEG = [
     { id: 'x0', a: 1, b: 0, c: 0, op: '>=' },
     { id: 'y0', a: 0, b: 1, c: 0, op: '>=' }
