@@ -435,3 +435,11 @@ body.guru-page { padding-bottom: 24px; }
   body.print-sum #rangkuman, body.print-sum #rangkuman * { visibility: visible; }
   body.print-sum #rangkuman { position: absolute; left: 0; top: 0; width: 100%; }
 }
+
+/* grafik muat di layar & tombol aksi kuis selalu terlihat */
+svg.graph { max-height: 62vh; }
+.q-actions {
+  position: sticky; bottom: calc(var(--bot-h) + env(safe-area-inset-bottom) + 8px); z-index: 6;
+  margin: 16px -8px 0; padding: 8px; border-radius: 14px;
+  background: rgba(255, 255, 255, .92); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+}

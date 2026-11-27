@@ -149,7 +149,18 @@ window.MPI = window.MPI || {};
     document.getElementById('btnPrev').onclick = () => go(cur - 1);
     document.getElementById('btnNext').onclick = () => {
       const def = list[cur];
-      if (!(M.guru || S.done[def.id] || def.optional)) { M.toast('✋ Selesaikan tugas di halaman ini dulu ya!'); M.buzz(false); return; }
+      if (!(M.guru || S.done[def.id] || def.optional)) {
+        M.toast('✋ Selesaikan tugas di halaman ini dulu ya!');
+        M.buzz(false);
+        // gulir ke tombol aksi yang masih aktif di halaman
+        const btns = M.$$('#app .btn-primary:not([disabled]), #app .btn-accent:not([disabled])').filter(b => b.offsetParent);
+        const t = btns[btns.length - 1];
+        if (t) {
+          t.scrollIntoView({ behavior: M.reduce() ? 'auto' : 'smooth', block: 'center' });
+          if (!M.reduce()) t.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.1)' }, { transform: 'scale(1)' }], { duration: 500, iterations: 2 });
+        }
+        return;
+      }
       go(cur + 1);
     };
     document.getElementById('btnMenu').onclick = openDrawer;

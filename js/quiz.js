@@ -186,7 +186,7 @@ window.MPI = window.MPI || {};
     const bMain = h('button', { class: 'btn btn-primary' });
     const card = h('section', { class: 'card enter' },
       h('div', { class: 'q-meta' }, dots, count), body,
-      h('div', { class: 'row', style: { marginTop: '16px' } }, mode === 'test' ? bPrev : null, h('span', { class: 'spacer' }), bMain));
+      h('div', { class: 'row q-actions' }, mode === 'test' ? bPrev : null, h('span', { class: 'spacer' }), bMain));
     host.appendChild(card);
     let R = null, checked = false;
     const results = {};
@@ -195,7 +195,11 @@ window.MPI = window.MPI || {};
       i = n; checked = false;
       body.innerHTML = '';
       R = render(qs[i], answers[qs[i].id]);
-      R.onChange = () => { answers[qs[i].id] = R.ans; opt.onAnswer && opt.onAnswer(answers); paintBtn(); paintDots(); };
+      R.onChange = () => {
+        answers[qs[i].id] = R.ans; opt.onAnswer && opt.onAnswer(answers); paintBtn(); paintDots();
+        // arahkan perhatian ke tombol Periksa/Berikutnya setelah menjawab
+        if (R.complete() && !M.reduce()) bMain.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.1)' }, { transform: 'scale(1)' }], { duration: 500, iterations: 2 });
+      };
       body.appendChild(R.el);
       if (M.glossify) M.glossify(R.el);
       count.textContent = `Soal ${i + 1} / ${qs.length}`;

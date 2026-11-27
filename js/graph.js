@@ -364,10 +364,16 @@ window.MPI = window.MPI || {};
     /* interaksi sentuh */
     onTap(cb) { this.tapCbs.push(cb); return () => { this.tapCbs = this.tapCbs.filter(c => c !== cb); }; }
     evPt(e) {
+      // pakai matriks layar agar tetap tepat walau grafik diperkecil/diberi jarak
+      const m = this.svg.getScreenCTM();
+      if (m) {
+        const pt = this.svg.createSVGPoint();
+        pt.x = e.clientX; pt.y = e.clientY;
+        const q = pt.matrixTransform(m.inverse());
+        return this.toWorld(q.x, q.y);
+      }
       const r = this.svg.getBoundingClientRect();
-      const px = (e.clientX - r.left) * this.o.W / r.width;
-      const py = (e.clientY - r.top) * this.H / r.height;
-      return this.toWorld(px, py);
+      return this.toWorld((e.clientX - r.left) * this.o.W / r.width, (e.clientY - r.top) * this.H / r.height);
     }
     snapPt(p) {
       const s = this.o.snap, o = this.o;
