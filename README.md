@@ -11,7 +11,7 @@ Siswa membantu **Unit Produksi Farmasi** sekolah menentukan berapa batch *hand s
 | 0 | Beranda: identitas, tujuan, peta belajar | Pendahuluan |
 | 1 | Cek Kesiapan: kuis prasyarat + tes awal, *Pojok Ingat Lagi* | Asesmen diagnostik |
 | 2 | Pemantik Masalah: tebakan + simulator dapur | Orientasi masalah (PBL) |
-| 3 | Konsep Dasar: kartu konsep, grafik sentuh, permainan simbol | Memahami |
+| 3 | Materi Pembelajaran: 9 subbab penjelasan (pengertian, tanda, model, garis batas, uji titik, sistem & titik pojok, tafsiran, contoh soal lengkap, kesalahan umum) dengan grafik sentuh, cek pemahaman, dan permainan simbol | Memahami |
 | 4 | Dari Cerita ke Model: tandai info, variabel, tabel, model | Indikator 1 & 2 |
 | 5 | Lab Grafik: titik potong, ketuk titik, uji titik, DP, titik pojok, slider | Indikator 3 & 4 |
 | 6 | Tafsirkan Hasil: ketuk titik, kembali ke pemantik, kesimpulan | Indikator 5 |
