@@ -410,3 +410,5 @@ table.tbl { width: 100%; border-collapse: separate; border-spacing: 0; overflow:
 }
 
 .card, .graph-wrap { scroll-margin-top: calc(var(--top-h) + 12px); }
+.ind-bar .top span:last-child { white-space: nowrap; }
+a.btn { text-decoration: none; }
