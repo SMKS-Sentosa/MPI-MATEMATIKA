@@ -4,29 +4,29 @@
   const { h } = M;
   const k = (a, b, c, op = '<=', color) => ({ a, b, c, op, color });
   const NN = [k(1, 0, 0, '>='), k(0, 1, 0, '>=')];
-  const STIM_ES = 'Warung membuat <b>es teh</b> (<i>x</i>) dan <b>es jeruk</b> (<i>y</i>). Satu es teh membutuhkan <b>2 sendok</b> gula, satu es jeruk <b>3 sendok</b>. Gula tersedia <b>60 sendok</b>. Es teh dijual Rp5.000.';
-  const STIM_NARA = 'Model usaha Kak Nara: <span class="math">2<i>x</i> + <i>y</i> ≤ 16</span>, <span class="math">2<i>x</i> + 3<i>y</i> ≤ 24</span>, <i>x</i> ≥ 0, <i>y</i> ≥ 0.';
+  const STIM_ES = 'Puskesmas menyiapkan <b>paket P3K kecil</b> (<i>x</i>) dan <b>paket P3K besar</b> (<i>y</i>). Satu paket kecil membutuhkan <b>2 gulung</b> perban, satu paket besar <b>3 gulung</b>. Perban tersedia <b>60 gulung</b>. Paket kecil dijual Rp5.000.';
+  const STIM_NARA = 'Model Unit Produksi Farmasi: <span class="math">2<i>x</i> + <i>y</i> ≤ 16</span>, <span class="math">2<i>x</i> + 3<i>y</i> ≤ 24</span>, <i>x</i> ≥ 0, <i>y</i> ≥ 0.';
 
   /* bank soal remedial: 2 soal per indikator, langsung dibahas */
   M.REMED = [
-    { id: 'r1', ind: 1, type: 'pg', stim: STIM_ES, stem: 'Informasi manakah yang merupakan <b>persediaan</b> (batas)?', options: [{ id: 'a', t: 'Gula tersedia 60 sendok' }, { id: 'b', t: 'Es teh membutuhkan 2 sendok gula' }, { id: 'c', t: 'Es teh dijual Rp5.000' }, { id: 'd', t: 'Es jeruk membutuhkan 3 sendok gula' }], ans: 'a', exp: 'Persediaan adalah jumlah yang <b>tersedia</b>, yaitu 60 sendok gula. Angka 2 dan 3 sendok adalah kebutuhan per gelas.' },
-    { id: 'r1b', ind: 1, type: 'pg', stim: STIM_ES, stem: 'Variabel <i>y</i> pada soal ini menyatakan…', options: [{ id: 'a', t: 'banyak gelas es jeruk' }, { id: 'b', t: 'banyak gula' }, { id: 'c', t: 'harga es jeruk' }, { id: 'd', t: 'banyak gelas es teh' }], ans: 'a', exp: 'Variabel menyatakan <b>banyaknya</b> barang yang dibuat. <i>y</i> = banyak gelas es jeruk.' },
-    { id: 'r2', ind: 2, type: 'pg', stim: STIM_ES, stem: 'Model batasan gulanya adalah…', options: [{ id: 'a', t: '2<i>x</i> + 3<i>y</i> ≤ 60' }, { id: 'b', t: '3<i>x</i> + 2<i>y</i> ≤ 60' }, { id: 'c', t: '2<i>x</i> + 3<i>y</i> ≥ 60' }, { id: 'd', t: '<i>x</i> + <i>y</i> ≤ 60' }], ans: 'a', exp: 'Gula untuk es teh 2<i>x</i>, untuk es jeruk 3<i>y</i>. Totalnya tidak boleh melebihi 60, jadi 2<i>x</i> + 3<i>y</i> ≤ 60.' },
+    { id: 'r1', ind: 1, type: 'pg', stim: STIM_ES, stem: 'Informasi manakah yang merupakan <b>persediaan</b> (batas)?', options: [{ id: 'a', t: 'Perban tersedia 60 gulung' }, { id: 'b', t: 'Paket kecil membutuhkan 2 gulung perban' }, { id: 'c', t: 'Paket kecil dijual Rp5.000' }, { id: 'd', t: 'Paket besar membutuhkan 3 gulung perban' }], ans: 'a', exp: 'Persediaan adalah jumlah yang <b>tersedia</b>, yaitu 60 gulung perban. Angka 2 dan 3 gulung adalah kebutuhan per paket.' },
+    { id: 'r1b', ind: 1, type: 'pg', stim: STIM_ES, stem: 'Variabel <i>y</i> pada soal ini menyatakan…', options: [{ id: 'a', t: 'banyak paket P3K besar' }, { id: 'b', t: 'banyak perban' }, { id: 'c', t: 'harga paket besar' }, { id: 'd', t: 'banyak paket P3K kecil' }], ans: 'a', exp: 'Variabel menyatakan <b>banyaknya</b> barang yang dibuat. <i>y</i> = banyak paket P3K besar.' },
+    { id: 'r2', ind: 2, type: 'pg', stim: STIM_ES, stem: 'Model batasan perbannya adalah…', options: [{ id: 'a', t: '2<i>x</i> + 3<i>y</i> ≤ 60' }, { id: 'b', t: '3<i>x</i> + 2<i>y</i> ≤ 60' }, { id: 'c', t: '2<i>x</i> + 3<i>y</i> ≥ 60' }, { id: 'd', t: '<i>x</i> + <i>y</i> ≤ 60' }], ans: 'a', exp: 'Perban untuk paket kecil 2<i>x</i>, untuk paket besar 3<i>y</i>. Totalnya tidak boleh melebihi 60, jadi 2<i>x</i> + 3<i>y</i> ≤ 60.' },
     { id: 'r2b', ind: 2, type: 'pg', stem: '"Banyak peserta <b>paling sedikit</b> 30 orang" ditulis…', options: [{ id: 'a', t: '<i>x</i> + <i>y</i> ≥ 30' }, { id: 'b', t: '<i>x</i> + <i>y</i> ≤ 30' }, { id: 'c', t: '<i>x</i> + <i>y</i> &gt; 30' }, { id: 'd', t: '<i>x</i> + <i>y</i> &lt; 30' }], ans: 'a', exp: '"Paling sedikit" = boleh 30 atau lebih → ≥.' },
     { id: 'r3', ind: 3, type: 'isian', stem: 'Garis <span class="math"><i>x</i> + 2<i>y</i> = 6</span> memotong sumbu-sumbu di…', fields: [{ pre: 'Sumbu X: (', ans: 6, post: ', 0)' }, { pre: 'Sumbu Y: (0,', ans: 3, post: ')' }], exp: '<i>y</i> = 0 → <i>x</i> = 6. <i>x</i> = 0 → 2<i>y</i> = 6 → <i>y</i> = 3.' },
     { id: 'r3b', ind: 3, type: 'pg', stem: 'Garis batas untuk <span class="math"><i>x</i> + <i>y</i> &gt; 3</span> digambar dengan…', options: [{ id: 'a', t: 'garis putus-putus' }, { id: 'b', t: 'garis penuh' }], ans: 'a', noShuffle: true, exp: 'Tanda &gt; tidak memuat "sama dengan", jadi titik pada garis tidak termasuk → putus-putus.' },
     { id: 'r4', ind: 4, type: 'tap', stem: 'Ketuk satu titik yang berada di daerah penyelesaian <span class="math"><i>x</i> + <i>y</i> ≤ 5</span>, <i>x</i> ≥ 0, <i>y</i> ≥ 0.', graph: { view: { xmin: -1, xmax: 7, ymin: -1, ymax: 7, label: 1 }, lines: [k(1, 1, 5, '<=', '#2F6FEB')] }, region: [k(1, 1, 5)].concat(NN), exp: 'DP-nya segitiga dengan titik pojok (0, 0), (5, 0), dan (0, 5).' },
     { id: 'r4b', ind: 4, type: 'pg', stem: 'Uji titik (0, 0) pada <span class="math">2<i>x</i> + <i>y</i> ≥ 4</span> menghasilkan 0 ≥ 4 (<b>salah</b>). Maka daerah yang memenuhi adalah…', options: [{ id: 'a', t: 'daerah di seberang titik (0, 0)' }, { id: 'b', t: 'daerah yang memuat titik (0, 0)' }, { id: 'c', t: 'hanya titik-titik pada garis' }], ans: 'a', noShuffle: true, exp: 'Jika uji titik bernilai salah, ambil daerah di <b>seberang</b> titik uji.' },
-    { id: 'r5', ind: 5, type: 'pg', stim: STIM_NARA, stem: 'Apakah pesanan <b>2 bolu dan 6 brownies</b> bisa dipenuhi?', options: [{ id: 'a', t: 'Bisa, karena (2, 6) memenuhi kedua batasan' }, { id: 'b', t: 'Tidak, karena tepung kurang' }, { id: 'c', t: 'Tidak, karena waktu oven kurang' }, { id: 'd', t: 'Tidak, karena keduanya kurang' }], ans: 'a', exp: 'Tepung: 4 + 6 = 10 ≤ 16 ✅. Oven: 4 + 18 = 22 ≤ 24 ✅.' },
-    { id: 'r5b', ind: 5, type: 'isian', stim: STIM_NARA, stem: 'Jika Kak Nara <b>tidak membuat brownies</b>, paling banyak berapa loyang bolu?', fields: [{ pre: '<i>x</i> paling banyak =', ans: 8, post: 'loyang' }], exp: 'Dengan <i>y</i> = 0: tepung 2<i>x</i> ≤ 16 → <i>x</i> ≤ 8, oven 2<i>x</i> ≤ 24 → <i>x</i> ≤ 12. Jadi paling banyak 8.' }
+    { id: 'r5', ind: 5, type: 'pg', stim: STIM_NARA, stem: 'Apakah pesanan <b>2 hand sanitizer dan 6 obat kumur</b> bisa dipenuhi?', options: [{ id: 'a', t: 'Bisa, karena (2, 6) memenuhi kedua batasan' }, { id: 'b', t: 'Tidak, karena etanol kurang' }, { id: 'c', t: 'Tidak, karena waktu mesin kurang' }, { id: 'd', t: 'Tidak, karena keduanya kurang' }], ans: 'a', exp: 'Etanol: 4 + 6 = 10 ≤ 16 ✅. Mesin: 4 + 18 = 22 ≤ 24 ✅.' },
+    { id: 'r5b', ind: 5, type: 'isian', stim: STIM_NARA, stem: 'Jika unit produksi <b>tidak membuat obat kumur</b>, paling banyak berapa batch hand sanitizer?', fields: [{ pre: '<i>x</i> paling banyak =', ans: 8, post: 'batch' }], exp: 'Dengan <i>y</i> = 0: etanol 2<i>x</i> ≤ 16 → <i>x</i> ≤ 8, mesin 2<i>x</i> ≤ 24 → <i>x</i> ≤ 12. Jadi paling banyak 8.' }
   ];
 
   /* ---------- pengayaan: tiga batasan + nilai optimum ---------- */
   function pengayaan(host, d, nr) {
     const cons = [
-      Object.assign({}, M.CASES.kue.cons[0]),
-      Object.assign({}, M.CASES.kue.cons[1]),
-      { id: 'pesan', name: 'Permintaan brownies', icon: '📋', a: 0, b: 1, c: 6, op: '<=', color: '#8A5CF6', dir: 0 }
+      Object.assign({}, M.CASES.farmasi.cons[0]),
+      Object.assign({}, M.CASES.farmasi.cons[1]),
+      { id: 'pesan', name: 'Permintaan obat kumur', icon: '📋', a: 0, b: 1, c: 6, op: '<=', color: '#8A5CF6', dir: 0 }
     ];
     const all = cons.concat(M.NONNEG);
     const vs = M.vertices(all).sort((p, q) => p[0] - q[0] || p[1] - q[1]);
@@ -36,12 +36,12 @@
     const tb = h('tbody');
     const found = new Set(d.found || []);
     const card = M.card('🚀', 'Pengayaan: Mencari Keuntungan Terbesar',
-      h('div', { class: 'q-stim', html: 'Pelanggan hanya memesan brownies <b>paling banyak 6 loyang</b> (<span class="math"><i>y</i> ≤ 6</span>). Keuntungan bolu <b>Rp30.000</b> dan brownies <b>Rp25.000</b> per loyang.<br>Fungsi tujuan: <b class="math">f(<i>x</i>, <i>y</i>) = 30.000<i>x</i> + 25.000<i>y</i></b>' }),
+      h('div', { class: 'q-stim', html: 'Apotek mitra hanya memesan obat kumur <b>paling banyak 6 batch</b> (<span class="math"><i>y</i> ≤ 6</span>). Keuntungan hand sanitizer <b>Rp30.000</b> dan obat kumur <b>Rp25.000</b> per batch.<br>Fungsi tujuan: <b class="math">f(<i>x</i>, <i>y</i>) = 30.000<i>x</i> + 25.000<i>y</i></b>' }),
       h('p', { class: 'small', html: '① <b>Ketuk semua titik pojok</b> daerah penyelesaian (DP) pada grafik untuk menghitung keuntungannya.' }),
       gw,
       h('div', { class: 'scroll-x' }, h('table', { class: 'tbl' }, h('thead', null, h('tr', null, h('th', null, 'Titik pojok'), h('th', null, 'Keuntungan'))), tb)));
     host.appendChild(card);
-    const g = new M.Graph(gw, Object.assign({}, M.CASES.kue.view, { xName: 'Bolu (x)', yName: 'Brownies (y)' }));
+    const g = new M.Graph(gw, Object.assign({}, M.CASES.farmasi.view, { xName: 'Hand sanitizer (x)', yName: 'Obat kumur (y)' }));
     cons.forEach(c => { g.addLine(c.id, c, { color: c.color }); });
     setTimeout(() => g.dp(all), 900);
     const rows = {};
@@ -74,12 +74,12 @@
       const best = vs.reduce((a, b) => f(b[0], b[1]) > f(a[0], a[1]) ? b : a);
       const fb = h('div');
       const opts = M.shuffle(vs).map(p => {
-        const b = h('button', { class: 'choice' }, h('span', { class: 'key' }, '📍'), `${p[0]} bolu & ${p[1]} brownies`);
+        const b = h('button', { class: 'choice' }, h('span', { class: 'key' }, '📍'), `${p[0]} hand sanitizer & ${p[1]} obat kumur`);
         b.onclick = () => {
           if (p === best) {
             b.classList.add('ok'); M.confetti(); M.badge('optimum', '💰', 'Pemburu Untung');
             g.point(best[0], best[1], { color: '#F0643A', ping: true });
-            M.feedback(fb, true, `✅ Keuntungan terbesar <b>${rp(f(best[0], best[1]))}</b> diperoleh dengan membuat <b>${best[0]} bolu dan ${best[1]} brownies</b>. Inilah yang disebut <b>nilai optimum</b>; kamu akan mempelajarinya lebih dalam pada materi <b>Program Linear</b>!`);
+            M.feedback(fb, true, `✅ Keuntungan terbesar <b>${rp(f(best[0], best[1]))}</b> diperoleh dengan membuat <b>${best[0]} hand sanitizer dan ${best[1]} obat kumur</b>. Inilah yang disebut <b>nilai optimum</b>; kamu akan mempelajarinya lebih dalam pada materi <b>Program Linear</b>!`);
             d.peng = true; M.save();
           } else { b.classList.add('bad'); M.buzz(false); }
         };
@@ -177,7 +177,7 @@
               box.innerHTML = '';
               box.appendChild(h('div', { class: 'feedback ' + (res.score >= 70 ? 'ok' : 'info') },
                 h('p', { html: `Latihan remedial selesai: benar <b>${res.benar}/${res.total}</b>.` }),
-                h('p', null, 'Sudah siap? Kamu bisa mengulang evaluasi untuk memperbaiki nilai.'),
+                h('p', null, 'Sudah siap? Kamu bisa menperbanng evaluasi untuk memperbaiki nilai.'),
                 h('button', { class: 'btn btn-primary', onclick: () => { const e = M.state.data.evaluasi; e.prev = e.post; delete e.post; M.save(); M.goId('evaluasi'); } }, '🔄 Ulangi Evaluasi')));
             }
           });
@@ -189,8 +189,8 @@
         const ALL = [['simbol', '🔣', 'Jago Simbol'], ['detektif', '🔎', 'Detektif Informasi'], ['model', '✍️', 'Ahli Model'], ['grafik', '📈', 'Master Grafik'], ['tafsir', '💬', 'Penafsir Ulung'], ['tim', '👥', 'Tim Kompak'], ['tuntas', '🏅', 'Tuntas SPtLDV'], ['optimum', '💰', 'Pemburu Untung']];
         follow.appendChild(M.card('🏆', 'Koleksi Lencana', h('div', { class: 'badges' }, ALL.map(([id, ic, n]) => h('div', { class: 'bdg' + (bd[id] ? '' : ' off') }, h('div', { class: 'medal' }, ic), n)))));
         if (ev) follow.appendChild(M.card('📨', 'Kode Hasil (terbaru)', M.resultCode()));
-        follow.appendChild(h('section', { class: 'card center' }, h('div', { style: { fontSize: '3rem' } }, '🧁'),
-          h('h3', { style: { justifyContent: 'center' } }, 'Terima kasih sudah membantu Kak Nara!'),
+        follow.appendChild(h('section', { class: 'card center' }, h('div', { style: { fontSize: '3rem' } }, '🧪'),
+          h('h3', { style: { justifyContent: 'center' } }, 'Terima kasih sudah membantu Unit Produksi Farmasi!'),
           h('p', { class: 'muted' }, 'Tindak lanjut: pada pertemuan berikutnya kita belajar Program Linear, yaitu cara mencari keuntungan terbesar dari daerah penyelesaian.')));
         if (scroll) setTimeout(() => follow.scrollIntoView({ behavior: M.reduce() ? 'auto' : 'smooth' }), 300);
       }

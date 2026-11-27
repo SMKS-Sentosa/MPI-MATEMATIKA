@@ -2,7 +2,7 @@
 (function (M) {
   'use strict';
   const { h } = M;
-  const ORDER = ['bengkel', 'konveksi', 'logistik'];
+  const ORDER = ['klinik', 'lab', 'distribusi'];
 
   // a·x + b·y (op) c sebanding dengan k?
   function sameIneq(a, b, c, op, k) {
@@ -21,7 +21,7 @@
     const lines = [];
     const add = (t, s = 30, w = 600, c = '#2A2540', gap = 10) => lines.push({ t, s, w, c, gap });
     const p = M.state.profile || {};
-    add('LKPD Digital · Sistem Pertidaksamaan Linear Dua Variabel', 26, 800, '#D44E26');
+    add('LKPD Digital · Sistem Pertidaksamaan Linear Dua Variabel', 26, 800, '#0B6F66');
     add(C.title, 46, 900);
     add(`Kelompok ${p.kelompok || '-'} · ${p.kelas || '-'} · dikirim oleh ${p.nama || '-'}`, 26, 700, '#6E6787', 24);
     add('1. Variabel', 32, 900, '#2A2540');
@@ -58,8 +58,8 @@
     const measure = arr => arr.reduce((s, l) => s + wrap(l.t, l.s, l.w).length * l.s * 1.35 + l.gap, 0);
     const H = P + measure(lines) + gh + 30 + measure(after) + P + 40;
     cv.width = W; cv.height = Math.ceil(H);
-    ctx.fillStyle = '#FFF7EE'; ctx.fillRect(0, 0, W, H);
-    ctx.fillStyle = '#F0643A'; ctx.fillRect(0, 0, W, 14);
+    ctx.fillStyle = '#F2F8F7'; ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = '#0F9488'; ctx.fillRect(0, 0, W, 14);
     let y = P;
     const draw = arr => arr.forEach(l => {
       ctx.font = font(l.w, l.s); ctx.fillStyle = l.c; ctx.textBaseline = 'top';

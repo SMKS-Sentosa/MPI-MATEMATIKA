@@ -20,9 +20,9 @@
     id: 'tafsir', order: 60, icon: '💬', title: 'Tafsirkan Hasil', desc: 'Arti daerah penyelesaian',
     render(root, api) {
       const d = api.data;
-      const C = M.CASES.kue;
+      const C = M.CASES.farmasi;
       root.appendChild(M.head('Level 6 · Merefleksi', 'Apa Artinya? 💬', 'Indikator 5: menafsirkan daerah penyelesaian sesuai konteks.'));
-      const nr = M.nara(root, '<b>Ketuk titik mana saja</b> di grafik. Aku akan bilang apakah rencana produksi itu bisa dijalankan! 👆', 'senang');
+      const nr = M.nara(root, '<b>Ketuk titik mana saja</b> di grafik. Kamu akan langsung tahu apakah rencana produksi itu bisa dijalankan! 👆', 'senang');
 
       // ---------- A. jelajah titik ----------
       const gw = h('div', { class: 'graph-wrap' });
@@ -46,8 +46,8 @@
         out.innerHTML = '';
         out.appendChild(h('div', { class: 'calc ' + (r.ok ? 'ok' : 'bad') },
           h('div', null, `📍 ${x} ${C.xItem} & ${y} ${C.yItem}`),
-          r.neg ? h('div', null, '❌ Banyak kue tidak mungkin negatif') : r.rows.map(row => h('div', { class: 'small', html: row.html }))));
-        if (r.neg) nr.say('Hmm, membuat kue dengan jumlah <b>negatif</b>? Tidak mungkin! 😄', 'kaget', 'bad');
+          r.neg ? h('div', null, '❌ Banyak produk tidak mungkin negatif') : r.rows.map(row => h('div', { class: 'small', html: row.html }))));
+        if (r.neg) nr.say('Hmm, membuat produk dengan jumlah <b>negatif</b>? Tidak mungkin! 😄', 'kaget', 'bad');
         else if (r.ok) nr.say(`<b>Bisa!</b> ${x} ${C.xItem} dan ${y} ${C.yItem} memakai ${C.cons.map(k => k.use(x, y)).join(' serta ')}. 👍`, 'bangga', 'ok');
         else nr.say(`<b>Tidak bisa</b>, karena ${r.bad.join(' dan ')}. Titik ini ada di <b>luar</b> DP. 🙅`, 'sedih', 'bad');
         tried.add(x + ',' + y); d.tried = [...tried]; api.save(); paintCnt();
@@ -59,10 +59,10 @@
       const pollTxt = { bisa: 'Bisa', tidak: 'Tidak bisa', ragu: 'Belum tahu' }[poll];
       const fbB = h('div');
       const qB = [
-        ['tidak-t', 'Tidak bisa, karena tepungnya kurang'],
-        ['tidak-o', 'Tidak bisa, karena waktu ovennya kurang'],
+        ['tidak-t', 'Tidak bisa, karena etanolnya kurang'],
+        ['tidak-o', 'Tidak bisa, karena waktu mesinnya kurang'],
         ['bisa', 'Bisa, karena (7, 3) ada di dalam DP'],
-        ['tidak-2', 'Tidak bisa, karena tepung dan oven sama-sama kurang']
+        ['tidak-2', 'Tidak bisa, karena etanol dan mesin sama-sama kurang']
       ];
       const chB = h('div', { class: 'choices' }, qB.map(([v, t], i) => {
         const b = h('button', { class: 'choice' }, h('span', { class: 'key' }, 'ABCD'[i]), h('span', null, t));
@@ -71,7 +71,7 @@
           if (v === 'tidak-t') {
             b.classList.add('ok'); M.buzz(true);
             g.point(7, 3, { color: '#D93848', ping: true });
-            M.feedback(fbB, true, `✅ Benar! Tepung: 2(7) + 3 = <b>17 > 16</b> ❌, sedangkan oven: 2(7) + 3(3) = 23 ≤ 24 ✅. Titik (7, 3) berada <b>di luar</b> DP.` +
+            M.feedback(fbB, true, `✅ Benar! Etanol: 2(7) + 3 = <b>17 > 16</b> ❌, sedangkan mesin: 2(7) + 3(3) = 23 ≤ 24 ✅. Titik (7, 3) berada <b>di luar</b> DP.` +
               (pollTxt ? `<br><br>Di awal kamu menebak <b>"${pollTxt}"</b>. ${poll === 'tidak' ? 'Tebakanmu tepat! 🎯' : 'Sekarang kamu tahu jawabannya dengan bukti matematika. 🧠'}` : ''));
             nr.say('Grafik membantu kita mengambil keputusan dengan <b>bukti</b>, bukan sekadar tebakan! 🧠', 'bangga', 'ok');
             d.stage = 2; api.save();
@@ -84,7 +84,7 @@
         return b;
       }));
       const cB = M.card('B', 'Kembali ke pesanan awal',
-        h('div', { class: 'q-stim', html: 'Pesanan: <b>7 loyang bolu</b> dan <b>3 loyang brownies</b>. Apa kesimpulanmu?' }), chB, fbB);
+        h('div', { class: 'q-stim', html: 'Pesanan: <b>7 batch hand sanitizer</b> dan <b>3 batch obat kumur</b>. Apa kesimpulanmu?' }), chB, fbB);
       root.appendChild(cB);
 
       // ---------- C. kesimpulan ----------
@@ -93,9 +93,9 @@
       const fbC = h('div');
       const bC = h('button', { class: 'btn btn-primary' }, '💾 Simpan kesimpulan');
       const cC = M.card('C', 'Tulis kesimpulanmu',
-        h('p', { class: 'small', html: 'Jelaskan dengan kalimatmu sendiri: apa arti <b>titik di dalam DP</b> dan <b>titik di luar DP</b> bagi usaha Kak Nara?' }),
+        h('p', { class: 'small', html: 'Jelaskan dengan kalimatmu sendiri: apa arti <b>titik di dalam DP</b> dan <b>titik di luar DP</b> bagi unit produksi farmasi?' }),
         h('div', { class: 'row small', style: { marginBottom: '8px' } }, 'Kata bantu: ',
-          ['di dalam DP', 'di luar DP', 'memenuhi', 'tepung', 'oven', 'bisa diproduksi'].map(w => h('button', {
+          ['di dalam DP', 'di luar DP', 'memenuhi', 'etanol', 'mesin', 'bisa diproduksi'].map(w => h('button', {
             class: 'btn btn-sm btn-ghost', onclick: () => { ta.value += (ta.value && !ta.value.endsWith(' ') ? ' ' : '') + w + ' '; ta.focus(); }
           }, '+ ' + w))),
         ta, h('div', { class: 'row', style: { marginTop: '10px' } }, bC), fbC);
@@ -107,7 +107,7 @@
         d.kesimpulan = t; d.stage = 3; api.save();
         M.mark(ta, true);
         M.feedback(fbC, true, (kw >= 2 ? '✅ Kesimpulan yang bagus!' : '✅ Tersimpan!') +
-          '<br><br><b>Contoh kesimpulan:</b> Setiap titik di dalam daerah penyelesaian adalah kombinasi bolu dan brownies yang <b>bisa diproduksi</b> karena tepung dan waktu ovennya cukup. Titik di luar DP <b>tidak bisa</b> diproduksi karena melanggar minimal satu batasan.');
+          '<br><br><b>Contoh kesimpulan:</b> Setiap titik di dalam daerah penyelesaian adalah kombinasi hand sanitizer dan obat kumur yang <b>bisa diproduksi</b> karena etanol dan waktu mesinnya cukup. Titik di luar DP <b>tidak bisa</b> diproduksi karena melanggar minimal satu batasan.');
         nr.say('Hebat! Kamu sudah bisa <b>memodelkan, menggambar, dan menafsirkan</b> SPtLDV. 🌟', 'bangga', 'ok');
         M.badge('tafsir', '💬', 'Penafsir Ulung');
         api.done();

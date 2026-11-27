@@ -5,10 +5,10 @@
 
   // token: [teks, kunci|null|'trap']
   const STORY = [
-    ['Kak Nara membuat dua jenis kue. Satu loyang '], ['bolu', 'k-bolu'], [' membutuhkan '], ['500 gram', 'k1'], [' tepung dan dipanggang selama '], ['60 menit', 'k2'],
-    ['. Satu loyang '], ['brownies', 'k-brw'], [' membutuhkan '], ['250 gram', 'k3'], [' tepung dan dipanggang selama '], ['90 menit', 'k4'],
-    ['. Hari ini tepung yang tersedia hanya '], ['4 kg', 'k5'], [' dan oven hanya bisa menyala paling lama '], ['12 jam', 'k6'],
-    ['. Bolu dijual '], ['Rp40.000', 'trap'], [' per loyang, sedangkan brownies '], ['Rp35.000', 'trap'], [' per loyang. Toko buka pukul '], ['07.00', 'trap'], ['.']
+    ['Unit Produksi Farmasi sekolah membuat dua produk. Satu batch '], ['hand sanitizer', 'k-hs'], [' membutuhkan '], ['500 mL', 'k1'], [' etanol dan diaduk mesin selama '], ['60 menit', 'k2'],
+    ['. Satu batch '], ['obat kumur antiseptik', 'k-ok'], [' membutuhkan '], ['250 mL', 'k3'], [' etanol dan diaduk selama '], ['90 menit', 'k4'],
+    ['. Hari ini etanol yang tersedia hanya '], ['4 liter', 'k5'], [' dan mesin pengaduk hanya bisa menyala paling lama '], ['12 jam', 'k6'],
+    ['. Hand sanitizer dijual '], ['Rp40.000', 'trap'], [' per botol, sedangkan obat kumur '], ['Rp35.000', 'trap'], [' per botol. Unit produksi buka pukul '], ['07.00', 'trap'], ['.']
   ];
   const KEYS = ['k1', 'k2', 'k3', 'k4', 'k5', 'k6'];
 
@@ -18,7 +18,7 @@
       const d = api.data;
       d.stage = d.stage || 0;
       root.appendChild(M.head('Level 4 · Mengaplikasi', 'Dari Cerita ke Model ✍️', 'Indikator 1 & 2: menemukan informasi penting dan menyusun model matematika.'));
-      const nr = M.nara(root, 'Matematikawan sejati mulai dari <b>membaca dengan teliti</b>. Temukan semua angka yang menjadi <b>batasan</b> di ceritaku!', 'pikir');
+      const nr = M.nara(root, 'Matematikawan sejati mulai dari <b>membaca dengan teliti</b>. Temukan semua angka yang menjadi <b>batasan</b> di cerita berikut!', 'pikir');
 
       const cards = [];
       const unlock = n => {
@@ -57,7 +57,7 @@
       cards.push(M.card('A', 'Tandai informasi penting', h('p', { class: 'small muted' }, '👆 Ketuk angka yang menjadi batasan atau kebutuhan bahan dan waktu.'), counter, story));
 
       /* ---------- B. variabel ---------- */
-      const varOpts = ['banyak loyang bolu', 'banyak loyang brownies', 'harga bolu', 'jumlah tepung'];
+      const varOpts = ['banyak batch hand sanitizer', 'banyak batch obat kumur', 'harga hand sanitizer', 'jumlah etanol'];
       const sx = h('select', { class: 'input' }, h('option', { value: '' }, '— pilih —'), varOpts.map(o => h('option', null, o)));
       const sy = h('select', { class: 'input' }, h('option', { value: '' }, '— pilih —'), varOpts.map(o => h('option', null, o)));
       const bB = h('button', { class: 'btn btn-primary' }, 'Periksa ✓');
@@ -70,7 +70,7 @@
         const okx = sx.value === varOpts[0], oky = sy.value === varOpts[1];
         M.mark(sx, okx); M.mark(sy, oky);
         if (okx && oky) { M.feedback(cB, true, '✅ Tepat! Variabel selalu menyatakan <b>banyaknya</b> sesuatu yang ingin kita tentukan.'); unlock(2); }
-        else M.feedback(cB, false, 'Variabel adalah <b>banyak benda</b> yang ingin kita cari: berapa loyang bolu (<i>x</i>) dan berapa loyang brownies (<i>y</i>)?');
+        else M.feedback(cB, false, 'Variabel adalah <b>banyak benda</b> yang ingin kita cari: berapa batch hand sanitizer (<i>x</i>) dan berapa batch obat kumur (<i>y</i>)?');
       };
 
       /* ---------- C. tabel ---------- */
@@ -78,13 +78,13 @@
       const ni = (id) => (cells[id] = h('input', { class: 'num-in', inputmode: 'numeric', 'aria-label': id }));
       const ans = { t1: 500, t2: 250, t3: 4000, w1: 60, w2: 90, w3: 720 };
       const tbl = h('div', { class: 'scroll-x' }, h('table', { class: 'tbl' },
-        h('thead', null, h('tr', null, h('th', null, ''), h('th', null, '🍰 Bolu (x)'), h('th', null, '🍫 Brownies (y)'), h('th', null, '📦 Tersedia'))),
+        h('thead', null, h('tr', null, h('th', null, ''), h('th', null, '🧴 Hand sanitizer (x)'), h('th', null, '💧 Obat kumur (y)'), h('th', null, '📦 Tersedia'))),
         h('tbody', null,
-          h('tr', null, h('td', null, '🌾 Tepung (gram)'), h('td', null, ni('t1')), h('td', null, ni('t2')), h('td', null, ni('t3'))),
-          h('tr', null, h('td', null, '⏲️ Waktu (menit)'), h('td', null, ni('w1')), h('td', null, ni('w2')), h('td', null, ni('w3'))))));
+          h('tr', null, h('td', null, '🧪 Etanol (mL)'), h('td', null, ni('t1')), h('td', null, ni('t2')), h('td', null, ni('t3'))),
+          h('tr', null, h('td', null, '⚙️ Waktu (menit)'), h('td', null, ni('w1')), h('td', null, ni('w2')), h('td', null, ni('w3'))))));
       const bC = h('button', { class: 'btn btn-primary' }, 'Periksa ✓');
       const cC = M.card('C', 'Susun tabel informasi',
-        h('p', { class: 'small' }, 'Samakan satuannya dulu! ', h('span', { class: 'tag' }, '1 kg = 1.000 g'), ' ', h('span', { class: 'tag' }, '1 jam = 60 menit')),
+        h('p', { class: 'small' }, 'Samakan satuannya dulu! ', h('span', { class: 'tag' }, '1 L = 1.000 mL'), ' ', h('span', { class: 'tag' }, '1 jam = 60 menit')),
         tbl, h('div', { class: 'row', style: { marginTop: '12px' } }, bC));
       cards.push(cC);
       if (d.stage > 2) Object.keys(ans).forEach(k => { cells[k].value = ans[k]; });
@@ -95,8 +95,8 @@
           M.mark(cells[k], ok); if (!ok) all = false;
           if ((k === 't3' && v === 4) || (k === 'w3' && v === 12)) unit = true;
         });
-        if (all) { M.feedback(cC, true, '✅ Tabelnya rapi! Satuan sudah sama: gram dan menit.'); unlock(3); }
-        else M.feedback(cC, false, unit ? 'Hampir! Satuannya belum sama. Ubah <b>4 kg → gram</b> dan <b>12 jam → menit</b>.' : 'Masih ada yang keliru. Cocokkan lagi dengan informasi yang sudah kamu tandai.');
+        if (all) { M.feedback(cC, true, '✅ Tabelnya rapi! Satuan sudah sama: mL dan menit.'); unlock(3); }
+        else M.feedback(cC, false, unit ? 'Hampir! Satuannya belum sama. Ubah <b>4 liter → mL</b> dan <b>12 jam → menit</b>.' : 'Masih ada yang keliru. Cocokkan lagi dengan informasi yang sudah kamu tandai.');
       };
 
       /* ---------- D. model ---------- */
@@ -112,18 +112,18 @@
           h('div', { class: 'eq-row' }, a, h('i', null, 'x'), '+', b, h('i', null, 'y'), op, c), row2);
         return { box, a, b, c, op, sa, sb, sc, row2, coef, simp };
       };
-      const T = mk('mt', [500, 250, 4000], [2, 1, 16], 'Batasan tepung', '🌾', 250);
-      const W = mk('mw', [60, 90, 720], [2, 3, 24], 'Batasan waktu oven', '⏲️', 30);
+      const T = mk('mt', [500, 250, 4000], [2, 1, 16], 'Batasan etanol', '🧪', 250);
+      const W = mk('mw', [60, 90, 720], [2, 3, 24], 'Batasan waktu mesin', '⚙️', 30);
       const nonneg = h('div', { class: 'choices' }, [
-        ['a', '<i>x</i> ≥ 0 dan <i>y</i> ≥ 0, karena banyak kue tidak mungkin negatif'],
-        ['b', '<i>x</i> ≤ 0 dan <i>y</i> ≤ 0, karena kuenya terbatas'],
+        ['a', '<i>x</i> ≥ 0 dan <i>y</i> ≥ 0, karena banyak produk tidak mungkin negatif'],
+        ['b', '<i>x</i> ≤ 0 dan <i>y</i> ≤ 0, karena produknya terbatas'],
         ['c', 'Tidak perlu syarat tambahan']
       ].map(([v, t]) => {
         const b = h('button', { class: 'choice' }, h('span', { class: 'key' }, v.toUpperCase()), h('span', { html: t }));
         b.onclick = () => {
           if (stageD < 2) return;
           if (v === 'a') { b.classList.add('ok'); M.buzz(true); finishModel(); }
-          else { b.classList.add('bad'); M.buzz(false); nr.say('Coba pikir: bisakah Kak Nara membuat <b>−2</b> loyang bolu? 😄', 'bingung', 'bad'); }
+          else { b.classList.add('bad'); M.buzz(false); nr.say('Coba pikir: bisakah unit produksi membuat <b>−2</b> batch hand sanitizer? 😄', 'bingung', 'bad'); }
         };
         return b;
       }));
@@ -146,7 +146,7 @@
             bD.textContent = 'Periksa bentuk sederhana ✓';
           } else {
             const wrongOp = [T, W].some(X => X.op.value && X.op.value !== '<=');
-            M.feedback(cD, false, wrongOp ? 'Perhatikan tandanya: bahan yang dipakai <b>tidak boleh melebihi</b> persediaan → tanda <b>≤</b>.' : 'Gunakan angka dari tabel: (kebutuhan bolu)·<i>x</i> + (kebutuhan brownies)·<i>y</i> ≤ tersedia.');
+            M.feedback(cD, false, wrongOp ? 'Perhatikan tandanya: bahan yang dipakai <b>tidak boleh melebihi</b> persediaan → tanda <b>≤</b>.' : 'Gunakan angka dari tabel: (kebutuhan hand sanitizer)·<i>x</i> + (kebutuhan obat kumur)·<i>y</i> ≤ tersedia.');
           }
         } else if (stageD === 1) {
           let ok = true;
@@ -158,12 +158,12 @@
 
       /* ---------- E. ringkasan model ---------- */
       const cE = h('section', { class: 'card enter' },
-        h('h3', null, h('span', { class: 'num' }, '★'), 'Model Matematika Kak Nara'),
+        h('h3', null, h('span', { class: 'num' }, '★'), 'Model Matematika Unit Produksi'),
         h('div', { class: 'model-box' },
-          h('div', { class: 'small', style: { opacity: .8 } }, 'Misalkan x = banyak loyang bolu, y = banyak loyang brownies'),
+          h('div', { class: 'small', style: { opacity: .8 } }, 'Misalkan x = banyak batch hand sanitizer, y = banyak batch obat kumur'),
           h('div', { class: 'brace', style: { marginTop: '10px' } },
-            h('div', { class: 'ln', html: '2<i>x</i> + <i>y</i> ≤ 16 &nbsp;<small style="opacity:.7">(tepung)</small>' }),
-            h('div', { class: 'ln', style: { animationDelay: '.15s' }, html: '2<i>x</i> + 3<i>y</i> ≤ 24 &nbsp;<small style="opacity:.7">(oven)</small>' }),
+            h('div', { class: 'ln', html: '2<i>x</i> + <i>y</i> ≤ 16 &nbsp;<small style="opacity:.7">(etanol)</small>' }),
+            h('div', { class: 'ln', style: { animationDelay: '.15s' }, html: '2<i>x</i> + 3<i>y</i> ≤ 24 &nbsp;<small style="opacity:.7">(mesin)</small>' }),
             h('div', { class: 'ln', style: { animationDelay: '.3s' }, html: '<i>x</i> ≥ 0, <i>y</i> ≥ 0' }))),
         h('p', { class: 'small muted', style: { marginTop: '10px' } }, 'Model ini akan kita gambar di Lab Grafik.'));
       cards.push(cE);

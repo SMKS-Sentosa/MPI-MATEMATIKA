@@ -1,8 +1,8 @@
-# Pabrik Kue Kak Nara: MPI SPtLDV
+# SPtLDV Farmasi: MPI untuk SMK Kesehatan
 
-Media Pembelajaran Interaktif (MPI) **Sistem Pertidaksamaan Linear Dua Variabel** untuk **kelas XI SMK**, disusun berdasarkan RPP Program Peningkatan Kompetensi Numerasi (model *Problem Based Learning*, 2 × 45 menit).
+Media Pembelajaran Interaktif (MPI) **Sistem Pertidaksamaan Linear Dua Variabel** untuk **kelas XI SMK Kesehatan** (SMKS Sentosa Cilawu), disusun berdasarkan RPP Program Peningkatan Kompetensi Numerasi (model *Problem Based Learning*, 2 × 45 menit).
 
-Siswa membantu **Kak Nara**, pemilik usaha kue, menentukan berapa bolu dan brownies yang bisa dibuat dengan tepung dan waktu oven yang terbatas. Mereka memodelkan masalahnya, menggambar grafiknya dengan **sentuhan jari**, lalu menafsirkan daerah penyelesaiannya.
+Siswa membantu **Unit Produksi Farmasi** sekolah menentukan berapa batch *hand sanitizer* dan *obat kumur antiseptik* yang bisa dibuat dengan etanol dan waktu mesin pengaduk yang terbatas. Mereka memodelkan masalahnya, menggambar grafiknya dengan **sentuhan jari**, lalu menafsirkan daerah penyelesaiannya. Semua level terbuka, sehingga siswa dan guru bebas memilih urutan.
 
 ## Isi materi (alur siswa)
 
@@ -15,7 +15,7 @@ Siswa membantu **Kak Nara**, pemilik usaha kue, menentukan berapa bolu dan brown
 | 4 | Dari Cerita ke Model: tandai info, variabel, tabel, model | Indikator 1 & 2 |
 | 5 | Lab Grafik: titik potong, ketuk titik, uji titik, DP, titik pojok, slider | Indikator 3 & 4 |
 | 6 | Tafsirkan Hasil: ketuk titik, kembali ke pemantik, kesimpulan | Indikator 5 |
-| 7 | LKPD Kelompok: kasus bengkel / konveksi / logistik + unduh PNG / cetak PDF | Kerja kelompok & presentasi |
+| 7 | LKPD Kelompok: kasus klinik / laboratorium klinik / distribusi obat + unduh PNG / cetak PDF | Kerja kelompok & presentasi |
 | 8 | Evaluasi: 10 soal format AKM, laporan per indikator, kode hasil | Asesmen sumatif |
 | 9 | Refleksi & Tindak Lanjut: remedial atau pengayaan (nilai optimum), rangkuman, lencana | Penutup |
 
@@ -24,7 +24,7 @@ Fitur pendukung:
 - Getar halus saat menjawab
 - Konfeti dan lencana
 - Glosarium istilah: ketuk kata berwarna ungu untuk melihat artinya
-- Narasi suara Kak Nara (tombol 🔊)
+- Kotak petunjuk dengan narasi suara (tombol 🔊)
 - Mode teks besar
 - Menghormati pengaturan *kurangi animasi* di perangkat
 
@@ -32,7 +32,7 @@ Fitur pendukung:
 
 Buka `guru.html`. PIN bawaannya `1234`; ubah konstanta `PIN` di `js/guru.js`. PIN ini hanya penghalang ringan agar siswa tidak iseng membuka kunci jawaban, bukan pengamanan sungguhan.
 
-- **Presentasi:** membuka materi dengan semua level terbuka (`index.html?guru`), cocok untuk proyektor.
+- **Presentasi:** membuka materi dalam mode guru (`index.html?guru`), cocok untuk proyektor.
 - **Rekap Nilai:**
   1. Siswa mengirim *kode hasil* dari Level 8, misalnya lewat WhatsApp.
   2. Guru menempelkan kode-kode itu di halaman ini.
@@ -64,10 +64,10 @@ Progres dan nilai siswa hanya disimpan di **perangkat siswa itu sendiri** (`loca
 index.html            halaman siswa
 guru.html             Mode Guru
 css/style.css         tampilan (warna, animasi, cetak)
-js/ui.js              komponen umum, tokoh Kak Nara, toast, konfeti
+js/ui.js              komponen umum, kotak petunjuk, toast, konfeti
 js/extras.js          narasi suara & glosarium
 js/graph.js           bidang Kartesius interaktif (SVG + sentuhan)
-js/data.js            data kasus (kue, bengkel, konveksi, logistik)
+js/data.js            data kasus (farmasi, klinik, laboratorium, distribusi obat)
 js/quiz.js            mesin kuis format AKM
 js/soal.js            bank soal tes awal & evaluasi, kode hasil
 js/lab.js             mesin Lab Grafik langkah demi langkah

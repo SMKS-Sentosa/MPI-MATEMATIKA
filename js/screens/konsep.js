@@ -92,7 +92,7 @@
       cards.push(M.card(1, 'Pertidaksamaan Linear Dua Variabel (PtLDV)',
         h('p', { html: 'Kalimat matematika dengan <b>dua variabel</b> (misalnya <i>x</i> dan <i>y</i>) yang pangkatnya <b>satu</b>, dihubungkan tanda <b>&lt;, ≤, &gt;,</b> atau <b>≥</b>.' }),
         h('div', { class: 'formula', html: '2<i>x</i> + <i>y</i> ≤ 16' }),
-        h('p', { class: 'small muted', html: 'Contoh: "tepung yang dipakai <b>tidak boleh lebih dari</b> 4 kg".' })));
+        h('p', { class: 'small muted', html: 'Contoh: "etanol yang dipakai <b>tidak boleh lebih dari</b> 4 liter".' })));
       // 2
       cards.push(M.card(2, 'Bentuk Umum',
         h('div', { class: 'formula', html: '<i>ax</i> + <i>by</i> &lt; <i>c</i> &nbsp;·&nbsp; <i>ax</i> + <i>by</i> ≤ <i>c</i><br><i>ax</i> + <i>by</i> &gt; <i>c</i> &nbsp;·&nbsp; <i>ax</i> + <i>by</i> ≥ <i>c</i>' }),

@@ -20,11 +20,8 @@ window.MPI = window.MPI || {};
   let cur = 0;
   const root = document.getElementById('app');
 
-  function unlocked(i) {
-    if (M.guru || i === 0) return true;
-    for (let j = 0; j < i; j++) if (!S.done[list[j].id] && !list[j].optional) return false;
-    return true;
-  }
+  // semua level terbuka: siswa bebas memilih urutan belajar
+  function unlocked() { return true; }
   M.unlocked = unlocked;
 
   function api(def) {
@@ -91,8 +88,6 @@ window.MPI = window.MPI || {};
     prev.disabled = cur === 0;
     const last = cur === list.length - 1;
     next.classList.toggle('hidden', last);
-    const canNext = M.guru || S.done[def.id] || def.optional;
-    next.classList.toggle('is-locked', !canNext);
     info.textContent = `Level ${cur} dari ${list.length - 1}`;
     const doneCount = list.filter(s => S.done[s.id]).length;
     document.getElementById('topBar').style.width = Math.round(doneCount / list.length * 100) + '%';
@@ -104,7 +99,7 @@ window.MPI = window.MPI || {};
   M.mapList = function (onPick) {
     return h('ol', { class: 'map' }, list.map((s, i) => {
       const st = S.done[s.id] ? 'is-done' : i === cur ? 'is-cur' : unlocked(i) ? '' : 'is-locked';
-      const label = S.done[s.id] ? '✓ Selesai' : i === cur ? 'Sekarang' : unlocked(i) ? 'Terbuka' : '🔒';
+      const label = S.done[s.id] ? '✓ Selesai' : i === cur ? 'Sekarang' : 'Belum';
       return h('li', { class: st },
         h('button', { onclick: () => { onPick && onPick(); go(i); } },
           h('span', { class: 'ico' }, s.icon),
@@ -149,18 +144,6 @@ window.MPI = window.MPI || {};
     document.getElementById('btnPrev').onclick = () => go(cur - 1);
     document.getElementById('btnNext').onclick = () => {
       const def = list[cur];
-      if (!(M.guru || S.done[def.id] || def.optional)) {
-        M.toast('✋ Selesaikan tugas di halaman ini dulu ya!');
-        M.buzz(false);
-        // gulir ke tombol aksi yang masih aktif di halaman
-        const btns = M.$$('#app .btn-primary:not([disabled]), #app .btn-accent:not([disabled])').filter(b => b.offsetParent);
-        const t = btns[btns.length - 1];
-        if (t) {
-          t.scrollIntoView({ behavior: M.reduce() ? 'auto' : 'smooth', block: 'center' });
-          if (!M.reduce()) t.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.1)' }, { transform: 'scale(1)' }], { duration: 500, iterations: 2 });
-        }
-        return;
-      }
       go(cur + 1);
     };
     document.getElementById('btnMenu').onclick = openDrawer;

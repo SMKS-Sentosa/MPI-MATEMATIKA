@@ -32,7 +32,7 @@
             h('div', { style: { fontSize: '3rem' } }, '📊'),
             h('h3', { style: { justifyContent: 'center' } }, 'Tes Awal tersimpan!'),
             h('p', { class: 'muted' }, `Kamu menjawab benar ${res.benar} dari ${res.total} soal. Kita lihat perkembanganmu di akhir nanti!`)));
-          nr.say('Terima kasih! Sekarang ayo mulai petualangan di dapur. Tekan <b>Lanjut →</b> 🧁', 'bangga', 'ok');
+          nr.say('Terima kasih! Sekarang ayo mulai belajar. Tekan <b>Lanjut →</b> 🧪', 'bangga', 'ok');
           api.done();
         }
       });

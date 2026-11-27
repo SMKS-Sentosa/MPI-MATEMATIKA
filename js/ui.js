@@ -1,5 +1,5 @@
 /* =========================================================
-   UI helpers: elemen, penyimpanan, Kak Nara, toast, konfeti
+   UI helpers: elemen, penyimpanan, kotak petunjuk, toast, konfeti
    ========================================================= */
 window.MPI = window.MPI || {};
 (function (M) {
@@ -47,58 +47,35 @@ window.MPI = window.MPI || {};
   };
   M.sleep = ms => new Promise(r => setTimeout(r, ms));
 
-  /* ---------- Kak Nara ---------- */
-  const EYES = {
-    senang: '<path d="M44 63q5-6 10 0M66 63q5-6 10 0" stroke="#3A2626" stroke-width="3.2" fill="none" stroke-linecap="round"/>',
-    bangga: '<path d="M44 63q5-6 10 0M66 63q5-6 10 0" stroke="#3A2626" stroke-width="3.2" fill="none" stroke-linecap="round"/><path d="M95 40l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#FFC531"/><path d="M22 46l1.5 3.5 3.5 1.5-3.5 1.5-1.5 3.5-1.5-3.5-3.5-1.5 3.5-1.5z" fill="#FFC531"/>',
-    bingung: '<circle cx="49" cy="62" r="3.6" fill="#3A2626"/><path d="M66 63h10" stroke="#3A2626" stroke-width="3.2" stroke-linecap="round"/><path d="M64 54l12-3" stroke="#4A2C2A" stroke-width="2.6" stroke-linecap="round"/>',
-    pikir: '<circle cx="51" cy="60" r="3.6" fill="#3A2626"/><circle cx="73" cy="60" r="3.6" fill="#3A2626"/><circle cx="98" cy="34" r="3" fill="#C9BFD9"/><circle cx="104" cy="25" r="4.5" fill="#C9BFD9"/>',
-    kaget: '<circle cx="49" cy="62" r="5" fill="#fff" stroke="#3A2626" stroke-width="2.5"/><circle cx="71" cy="62" r="5" fill="#fff" stroke="#3A2626" stroke-width="2.5"/><circle cx="49" cy="62" r="2" fill="#3A2626"/><circle cx="71" cy="62" r="2" fill="#3A2626"/>',
-    sedih: '<circle cx="49" cy="63" r="3.4" fill="#3A2626"/><circle cx="71" cy="63" r="3.4" fill="#3A2626"/><path d="M42 55l9 3M78 55l-9 3" stroke="#4A2C2A" stroke-width="2.4" stroke-linecap="round"/>'
+  /* ---------- kotak Petunjuk (pemandu tanpa karakter) ---------- */
+  const MOOD = {
+    senang: ['💬', 'Petunjuk'], bangga: ['🎉', 'Hebat!'], bingung: ['🤔', 'Coba lagi'],
+    pikir: ['💡', 'Ayo berpikir'], kaget: ['❗', 'Perhatikan'], sedih: ['⚠️', 'Belum tepat']
   };
-  const MOUTH = {
-    senang: '<path d="M51 76q9 10 18 0z" fill="#8E3B3B"/><path d="M54 79q6 4 12 0" fill="#E77" />',
-    bangga: '<path d="M48 74q12 14 24 0z" fill="#8E3B3B"/><path d="M52 78q8 5 16 0" fill="#E77"/>',
-    bingung: '<path d="M52 79q4-4 8 0t8 0" stroke="#8E3B3B" stroke-width="3" fill="none" stroke-linecap="round"/>',
-    pikir: '<path d="M55 79h10" stroke="#8E3B3B" stroke-width="3" stroke-linecap="round"/>',
-    kaget: '<ellipse cx="60" cy="80" rx="5" ry="6" fill="#8E3B3B"/>',
-    sedih: '<path d="M52 82q8-7 16 0" stroke="#8E3B3B" stroke-width="3" fill="none" stroke-linecap="round"/>'
-  };
-  M.naraSVG = (mood = 'senang') => `<svg viewBox="0 0 120 120" aria-hidden="true">
-    <circle cx="60" cy="66" r="52" fill="#FFE1D4"/>
-    <path d="M18 120q2-26 42-28q40 2 42 28z" fill="#F0643A"/>
-    <path d="M46 93l14 10 14-10" fill="#fff"/>
-    <rect x="53" y="84" width="14" height="12" rx="5" fill="#EFB98E"/>
-    <circle cx="60" cy="64" r="28" fill="#F7CBA4"/>
-    <path d="M32 66q-2-32 28-34q30 2 28 34q-4-14-14-18q-12 9-30 7q-8 4-12 11z" fill="#4A2C2A"/>
-    <path d="M30 66q-4 16 4 26M90 66q4 16-4 26" stroke="#4A2C2A" stroke-width="6" fill="none" stroke-linecap="round"/>
-    <g fill="#fff" stroke="#E5D6C5" stroke-width="2"><rect x="38" y="24" width="44" height="13" rx="4"/><circle cx="45" cy="21" r="10"/><circle cx="60" cy="15" r="12"/><circle cx="75" cy="21" r="10"/></g>
-    <rect x="38" y="30" width="44" height="7" fill="#fff"/>
-    <ellipse cx="42" cy="73" rx="5" ry="3.2" fill="#F59A9A" opacity=".55"/><ellipse cx="78" cy="73" rx="5" ry="3.2" fill="#F59A9A" opacity=".55"/>
-    ${EYES[mood] || EYES.senang}${MOUTH[mood] || MOUTH.senang}
-  </svg>`;
-
   /**
-   * Kotak pemandu Kak Nara.
    * nara(container, html, mood) -> { say(html, mood, tone) }
+   * (nama fungsi dipertahankan agar pemanggil lama tetap berfungsi)
    */
   M.nara = function (container, html, mood, opt = {}) {
-    const av = h('div', { class: 'nara-av', html: M.naraSVG(mood) });
+    const ico = h('div', { class: 'guide-ico', 'aria-hidden': 'true' });
+    const lbl = h('span');
+    const name = h('div', { class: 'name' }, lbl);
     const txt = h('div', { class: 'txt', html });
-    const name = h('div', { class: 'name' }, 'Kak Nara');
     const bubble = h('div', { class: 'bubble', 'aria-live': 'polite' }, name, txt);
     if (M.speak) {
-      const sb = h('button', { class: 'speak-btn', title: 'Dengarkan', 'aria-label': 'Dengarkan Kak Nara' }, '🔊');
+      const sb = h('button', { class: 'speak-btn', title: 'Dengarkan', 'aria-label': 'Dengarkan petunjuk' }, '🔊');
       sb.addEventListener('click', () => M.speak(txt.textContent, sb));
       name.appendChild(sb);
     }
-    const box = h('div', { class: 'nara' + (opt.small ? ' sm' : '') }, av, bubble);
+    const box = h('div', { class: 'nara guide' + (opt.small ? ' sm' : '') }, ico, bubble);
+    const paint = (m) => { const v = MOOD[m] || MOOD.senang; ico.textContent = v[0]; lbl.textContent = v[1]; };
+    paint(mood);
     container.appendChild(box);
     const api = {
       el: box,
       say(html2, mood2, tone) {
-        av.innerHTML = M.naraSVG(mood2 || 'senang');
-        av.classList.remove('pop'); void av.offsetWidth; av.classList.add('pop');
+        paint(mood2);
+        ico.classList.remove('pop'); void ico.offsetWidth; ico.classList.add('pop');
         bubble.classList.remove('ok', 'bad');
         if (tone) bubble.classList.add(tone);
         txt.innerHTML = html2;

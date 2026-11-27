@@ -12,9 +12,9 @@
       const gWrap = h('div', { class: 'graph-wrap hero-graph' });
       const hero = h('div', { class: 'hero' },
         h('div', null,
-          h('span', { class: 'tag' }, '📐 Matematika · Kelas XI SMK'),
-          h('h1', { html: 'Pabrik Kue <span>Kak Nara</span>' }),
-          h('p', { class: 'sub' }, 'Belajar Sistem Pertidaksamaan Linear Dua Variabel (SPtLDV) lewat masalah produksi nyata.'),
+          h('span', { class: 'tag' }, '📐 Matematika · Kelas XI SMK Kesehatan'),
+          h('h1', { html: 'Unit Produksi <span>Farmasi</span>' }),
+          h('p', { class: 'sub' }, 'Belajar Sistem Pertidaksamaan Linear Dua Variabel (SPtLDV) lewat masalah nyata di dunia kesehatan.'),
           h('div', { class: 'row small muted' }, h('span', null, '⏱️ 2 × 45 menit'), h('span', null, '🧩 Problem Based Learning'))),
         gWrap);
       root.appendChild(hero);
@@ -42,10 +42,10 @@
       };
       seq();
 
-      // ---------- Kak Nara ----------
+      // ---------- petunjuk ----------
       const nr = M.nara(root, S.profile
-        ? `Halo lagi, <b>${S.profile.nama}</b>! 👋 Siap melanjutkan petualangan di dapur kue?`
-        : 'Halo! Aku <b>Kak Nara</b>, pemilik usaha kue kecil. Bahan dan waktuku terbatas, jadi aku butuh bantuanmu menghitung berapa kue yang bisa kubuat. Isi identitasmu dulu ya! 🧁', 'senang');
+        ? `Halo lagi, <b>${S.profile.nama}</b>! 👋 Siap melanjutkan belajar?`
+        : 'Selamat datang! Unit Produksi Farmasi sekolah memiliki etanol dan waktu mesin yang terbatas. Kamu akan membantu menghitung berapa produk yang bisa dibuat. Isi identitasmu dulu ya! 🧴', 'senang');
 
       // ---------- identitas ----------
       const p = S.profile || {};

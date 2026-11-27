@@ -9,11 +9,11 @@
       root.appendChild(M.head('Level 5 · Mengaplikasi', 'Lab Grafik Interaktif 📈', 'Indikator 3 & 4: menggambar garis batas dan menentukan daerah penyelesaian.'));
       root.appendChild(h('div', { class: 'model-box', style: { marginBottom: '14px' } },
         h('div', { class: 'small', style: { opacity: .8 } }, 'Model dari Level 4'),
-        h('div', { class: 'brace', style: { marginTop: '6px' }, html: '<div class="ln">2<i>x</i> + <i>y</i> ≤ 16 <small style="opacity:.7">🌾</small></div><div class="ln">2<i>x</i> + 3<i>y</i> ≤ 24 <small style="opacity:.7">⏲️</small></div><div class="ln"><i>x</i> ≥ 0, <i>y</i> ≥ 0</div>' })));
+        h('div', { class: 'brace', style: { marginTop: '6px' }, html: '<div class="ln">2<i>x</i> + <i>y</i> ≤ 16 <small style="opacity:.7">🧪</small></div><div class="ln">2<i>x</i> + 3<i>y</i> ≤ 24 <small style="opacity:.7">⚙️</small></div><div class="ln"><i>x</i> ≥ 0, <i>y</i> ≥ 0</div>' })));
       const nr = M.nara(root, 'Kita gambar model tadi langkah demi langkah. Ikuti petunjuk di kartu, lalu <b>sentuh grafiknya</b>! ✋', 'senang', { small: true });
       const host = h('div');
       root.appendChild(host);
-      M.runLab(host, M.CASES.kue, {
+      M.runLab(host, M.CASES.farmasi, {
         nara: nr, store: api.data, save: api.save,
         onDone: restored => {
           if (!restored) nr.say('Lab selesai! Berikutnya kita <b>menafsirkan</b> arti daerah penyelesaian ini. 💬', 'bangga', 'ok');

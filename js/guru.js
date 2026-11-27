@@ -68,7 +68,7 @@
   /* ---------- presentasi ---------- */
   function present(host) {
     host.appendChild(M.card('📽️', 'Mode Presentasi (proyektor)',
-      h('p', null, 'Membuka materi siswa dengan ', h('b', null, 'semua level terbuka'), ' dan tombol ', h('b', null, 'A+'), ' (perbesar teks) di menu 🗺️. Cocok untuk Pendahuluan, demonstrasi Lab Grafik, dan penguatan.'),
+      h('p', null, 'Membuka materi siswa dengan tombol ', h('b', null, 'A+'), ' (perbesar teks) di menu 🗺️. Cocok untuk Pendahuluan, demonstrasi Lab Grafik, dan penguatan.'),
       h('ol', { class: 'map' }, LEVELS.map(([id, ic, t], i) => h('li', null,
         h('a', { class: 'btn btn-ghost', style: { width: '100%', justifyContent: 'flex-start' }, href: `index.html?guru#${id}` },
           h('span', { class: 'ico' }, ic), `${i ? 'Level ' + i + ' · ' : ''}${t}`))))));
@@ -185,8 +185,8 @@
     host.appendChild(M.card('📖', 'Panduan singkat guru',
       h('ol', null,
         h('li', null, 'Bagikan tautan materi (atau kode QR) kepada siswa. Setelah dibuka sekali, materi tetap bisa dipakai tanpa internet.'),
-        h('li', null, 'Siswa mengisi identitas dan kelompok, lalu mengerjakan Level 1–9 secara berurutan. Level berikutnya terbuka setelah tugas selesai.'),
-        h('li', null, 'Level 7 (LKPD) dikerjakan berkelompok. Kasus dibagi otomatis menurut nomor kelompok: 1/4/7 bengkel, 2/5/8 konveksi, 3/6 logistik. Hasilnya bisa diunduh sebagai gambar untuk presentasi.'),
+        h('li', null, 'Siswa mengisi identitas dan kelompok, lalu mengerjakan Level 1–9. Semua level terbuka; urutan yang disarankan adalah 1 sampai 9.'),
+        h('li', null, 'Level 7 (LKPD) dikerjakan berkelompok. Kasus dibagi otomatis menurut nomor kelompok: 1/4/7 klinik, 2/5/8 laboratorium klinik, 3/6 distribusi obat. Hasilnya bisa diunduh sebagai gambar untuk presentasi.'),
         h('li', null, 'Setelah Evaluasi (Level 8), siswa mengirim kode hasil. Tempel kode-kode itu di tab Rekap Nilai, lalu unduh CSV untuk Excel.'),
         h('li', null, 'Level 9 otomatis memberi latihan remedial (nilai < KKM) atau pengayaan (nilai ≥ KKM).')),
       h('p', { class: 'small muted' }, `KKM saat ini: ${M.KKM}. PIN guru: ubah konstanta PIN di js/guru.js.`)));

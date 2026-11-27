@@ -16,9 +16,9 @@
       exp: 'Substitusi: 2(2) + 3(1) = 4 + 3 = <b>7</b>.'
     },
     {
-      id: 'd3', type: 'isian', stem: 'Tepung 4 kg dibagi ke dalam kantong berisi 250 gram. Berapa kantong yang didapat?',
-      fields: [{ pre: '4.000 ÷ 250 =', ans: 16, post: 'kantong' }],
-      exp: '4 kg = 4.000 g. Lalu 4.000 ÷ 250 = <b>16</b>.'
+      id: 'd3', type: 'isian', stem: 'Etanol 4 liter dituang ke dalam botol berukuran 250 mL. Berapa botol yang didapat?',
+      fields: [{ pre: '4.000 ÷ 250 =', ans: 16, post: 'botol' }],
+      exp: '4 liter = 4.000 mL. Lalu 4.000 ÷ 250 = <b>16</b>.'
     },
     {
       id: 'd4', type: 'pg', stem: 'Garis <span class="math"><i>x</i> + <i>y</i> = 4</span> memotong sumbu X di titik…',

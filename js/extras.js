@@ -8,7 +8,7 @@ window.MPI = window.MPI || {};
   'use strict';
   const { h } = M;
 
-  /* ---------- suara Kak Nara ---------- */
+  /* ---------- suara petunjuk ---------- */
   const hasTTS = 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window;
   let curBtn = null;
   function voiceID() {
@@ -48,7 +48,7 @@ window.MPI = window.MPI || {};
       M.autoSpeak = !M.autoSpeak;
       if (M.state) { M.state.auto = M.autoSpeak; M.save(); }
       paint();
-      if (M.autoSpeak) M.speak('Halo! Aku Kak Nara. Sekarang aku akan membacakan petunjuk untukmu.');
+      if (M.autoSpeak) M.speak('Halo! Mulai sekarang petunjuk akan dibacakan untukmu.');
       else M.stopSpeak();
     };
     paint();
@@ -62,7 +62,7 @@ window.MPI = window.MPI || {};
     'uji titik': 'Cara menentukan daerah: substitusikan satu titik di luar garis. Jika pernyataannya benar, daerah titik itulah yang memenuhi.',
     'titik pojok': 'Titik sudut daerah penyelesaian, biasanya perpotongan dua garis batas atau garis dengan sumbu.',
     'model matematika': 'Terjemahan soal cerita ke dalam bentuk simbol matematika, misalnya pertidaksamaan.',
-    'variabel': 'Huruf (misalnya <i>x</i> dan <i>y</i>) yang mewakili nilai yang belum diketahui, seperti banyak kue.',
+    'variabel': 'Huruf (misalnya <i>x</i> dan <i>y</i>) yang mewakili nilai yang belum diketahui, seperti banyak produk.',
     'substitusi': 'Mengganti variabel dengan suatu bilangan, lalu menghitung hasilnya.',
     'eliminasi': 'Menghilangkan salah satu variabel dengan menjumlahkan atau mengurangkan dua persamaan.',
     'irisan': 'Bagian yang dimiliki bersama oleh dua daerah atau lebih.',
