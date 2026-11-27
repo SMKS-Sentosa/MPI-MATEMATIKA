@@ -430,3 +430,8 @@ table.rekap { width: 100%; border-collapse: collapse; font-size: .85rem; }
 .pin-box { max-width: 360px; margin: 10vh auto; text-align: center; }
 .pin-box input { text-align: center; font-size: 1.6rem; letter-spacing: .4em; }
 body.guru-page { padding-bottom: 24px; }
+@media print {
+  body.print-sum * { visibility: hidden; }
+  body.print-sum #rangkuman, body.print-sum #rangkuman * { visibility: visible; }
+  body.print-sum #rangkuman { position: absolute; left: 0; top: 0; width: 100%; }
+}

@@ -24,7 +24,8 @@ window.MPI = window.MPI || {};
 
     const seq = [];
     C.cons.forEach((k, i) => seq.push(['intercept', i], ['plot', i], ['linetype', i], ['side', i]));
-    seq.push(['dp'], ['corner']);
+    seq.push(['dp']);
+    if (C.corner) seq.push(['corner']);
     const hasSlider = opt.explore !== false && C.cons.some(k => k.slider);
     if (hasSlider) seq.push(['explore']);
     let si = 0, unTap = null, testPt = null;
@@ -210,7 +211,8 @@ window.MPI = window.MPI || {};
           scrollTo(gw, 'center');
           nr.say('Taraaa! 🎉 Daerah <b style="color:#16A34A">hijau</b> berisi <b>semua kombinasi</b> yang memenuhi seluruh batasan.', 'bangga', 'ok');
           M.feedback(fb, true, 'Daerah hijau = <b>daerah penyelesaian (DP)</b>. Setiap titik di dalamnya adalah rencana yang mungkin dilakukan.');
-          fb.appendChild(nextBtn());
+          if (!C.corner) M.vertices(all()).forEach((p, j) => setTimeout(() => g.point(p[0], p[1], { color: '#16A34A' }), j * 220));
+          fb.appendChild(nextBtn(si === seq.length - 1 ? 'Selesai ✓' : 'Lanjut →'));
         };
       },
 

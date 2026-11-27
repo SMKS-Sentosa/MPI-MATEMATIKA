@@ -41,7 +41,7 @@ window.MPI = window.MPI || {};
     },
     {
       id: 'p2', ind: 2, type: 'pg', stim: STIM_CAT, stem: 'Model matematika (yang sudah disederhanakan) untuk batasan cat adalah…',
-      options: [{ id: 'a', t: '2<i>x</i> + <i>y</i> ≤ 20' }, { id: 'b', t: '2<i>x</i> + <i>y</i> ≥ 20' }, { id: 'c', t: '<i>x</i> + 2<i>y</i> ≤ 20' }, { id: 'd', t: '4<i>x</i> + 2<i>y</i> ≥ 40' }], ans: 'a', cols: 2,
+      options: [{ id: 'a', t: '2<i>x</i> + <i>y</i> ≤ 20' }, { id: 'b', t: '2<i>x</i> + <i>y</i> ≥ 20' }, { id: 'c', t: '<i>x</i> + 2<i>y</i> ≤ 20' }, { id: 'd', t: '4<i>x</i> + 2<i>y</i> ≥ 40' }], ans: 'a',
       exp: '4<i>x</i> + 2<i>y</i> ≤ 40, lalu dibagi 2 → 2<i>x</i> + <i>y</i> ≤ 20. Tanda ≤ karena cat yang dipakai tidak boleh melebihi persediaan.'
     },
     {
@@ -75,7 +75,7 @@ window.MPI = window.MPI || {};
     },
     {
       id: 'e3', ind: 2, type: 'pg', stim: STIM_ROTI, stem: 'Model batasan tepung yang sudah disederhanakan adalah…',
-      options: [{ id: 'a', t: '3<i>x</i> + 2<i>y</i> ≤ 60' }, { id: 'b', t: '3<i>x</i> + 2<i>y</i> ≥ 60' }, { id: 'c', t: '2<i>x</i> + 3<i>y</i> ≤ 60' }, { id: 'd', t: '3<i>x</i> + 2<i>y</i> ≤ 6' }], ans: 'a', cols: 2,
+      options: [{ id: 'a', t: '3<i>x</i> + 2<i>y</i> ≤ 60' }, { id: 'b', t: '3<i>x</i> + 2<i>y</i> ≥ 60' }, { id: 'c', t: '2<i>x</i> + 3<i>y</i> ≤ 60' }, { id: 'd', t: '3<i>x</i> + 2<i>y</i> ≤ 6' }], ans: 'a',
       exp: '6 kg = 6.000 g → 300<i>x</i> + 200<i>y</i> ≤ 6.000, lalu dibagi 100 → 3<i>x</i> + 2<i>y</i> ≤ 60.'
     },
     {
