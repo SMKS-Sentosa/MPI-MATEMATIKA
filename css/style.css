@@ -458,3 +458,10 @@ svg.graph { max-height: 62vh; }
 .guide .bubble.bad::before { border-color: #F3B1B8; }
 .nara.sm .guide-ico { width: 40px; height: 40px; font-size: 20px; }
 .prod { display: flex; flex-direction: column; justify-content: space-between; }
+
+/* logo sekolah */
+.school-logo { width: 40px; height: 40px; border-radius: 10px; background: #fff; object-fit: contain; flex: none; box-shadow: 0 2px 6px rgba(15, 70, 70, .12); }
+.school { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+.school img { width: 64px; height: 64px; border-radius: 16px; background: #fff; object-fit: contain; box-shadow: var(--shadow); flex: none; }
+.school b { display: block; font-size: 1.15rem; font-weight: 900; line-height: 1.2; }
+.school span { display: block; font-size: .82rem; font-weight: 700; color: var(--muted); }

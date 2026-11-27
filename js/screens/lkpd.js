@@ -21,7 +21,7 @@
     const lines = [];
     const add = (t, s = 30, w = 600, c = '#2A2540', gap = 10) => lines.push({ t, s, w, c, gap });
     const p = M.state.profile || {};
-    add('LKPD Digital · Sistem Pertidaksamaan Linear Dua Variabel', 26, 800, '#0B6F66');
+    add('SMKS Sentosa · LKPD Digital Sistem Pertidaksamaan Linear Dua Variabel', 26, 800, '#0B6F66');
     add(C.title, 46, 900);
     add(`Kelompok ${p.kelompok || '-'} · ${p.kelas || '-'} · dikirim oleh ${p.nama || '-'}`, 26, 700, '#6E6787', 24);
     add('1. Variabel', 32, 900, '#2A2540');
@@ -72,7 +72,7 @@
     y += gh + 30;
     draw(after);
     ctx.font = font(600, 20); ctx.fillStyle = '#A39BB5';
-    ctx.fillText('Media Pembelajaran Interaktif SPtLDV · ' + new Date().toLocaleDateString('id-ID'), P, H - P);
+    ctx.fillText('Media Pembelajaran Interaktif SPtLDV · SMKS Sentosa · ' + new Date().toLocaleDateString('id-ID'), P, H - P);
     return new Promise(r => cv.toBlob(r, 'image/png'));
   }
 
