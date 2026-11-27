@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Pabrik Kue Kak Nara · SPtLDV</title>
+  <meta name="description" content="Media pembelajaran interaktif Sistem Pertidaksamaan Linear Dua Variabel (SPtLDV) untuk kelas XI SMK.">
+  <meta name="theme-color" content="#F0643A">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">🧁</div>
+      <div>SPtLDV<small id="brandSub">Kelas XI SMK</small></div>
+    </div>
+    <div class="top-progress">
+      <div class="lbl" id="topLbl"></div>
+      <div class="bar" aria-hidden="true"><span id="topBar"></span></div>
+    </div>
+    <button class="icon-btn" id="btnMenu" aria-label="Buka peta belajar">🗺️</button>
+  </header>
+
+  <main id="app" class="wrap" tabindex="-1"></main>
+
+  <nav class="bottombar" aria-label="Navigasi level">
+    <button class="btn btn-ghost" id="btnPrev">← Kembali</button>
+    <span class="info" id="stepInfo"></span>
+    <button class="btn btn-primary" id="btnNext">Lanjut →</button>
+  </nav>
+  <div id="toast" aria-live="polite"></div>
+
+  <noscript><p style="padding:20px">Aktifkan JavaScript untuk membuka media pembelajaran ini.</p></noscript>
+
+  <script src="js/ui.js"></script>
+  <script src="js/graph.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/quiz.js"></script>
+  <script src="js/lab.js"></script>
+  <script src="js/screens/beranda.js"></script>
+  <script src="js/screens/kesiapan.js"></script>
+  <script src="js/screens/pemantik.js"></script>
+  <script src="js/screens/konsep.js"></script>
+  <script src="js/screens/model.js"></script>
+  <script src="js/screens/lab.js"></script>
+  <script src="js/screens/tafsir.js"></script>
+  <script>MPI.start();</script>
+</body>
+</html>
