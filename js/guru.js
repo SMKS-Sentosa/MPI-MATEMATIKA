@@ -164,20 +164,198 @@
     if (G.codes) parse();
   }
 
-  /* ---------- kunci ---------- */
+  /* ---------- kunci & pembahasan: SEMUA soal dan aktivitas ---------- */
+  const fm = n => M.fmtNum(n).replace('-', '−');
+  const cf = (c, v) => (c === 1 ? '' : c === -1 ? '−' : fm(c)) + `<i>${v}</i>`;
+  const eq = (k, op) => `<b class="math">${M.eqHTML(k, op)}</b>`;
+  const pt = p => `(${fm(p[0])}, ${fm(p[1])})`;
+  const subst = (k, x, y) => {
+    const t = (c, v) => (c === 1 ? '' : fm(c)) + `(${v})`;
+    const parts = [];
+    if (k.a) parts.push(t(k.a, x));
+    if (k.b) parts.push(t(k.b, y));
+    return parts.join(' + ');
+  };
+
+  // langkah eliminasi untuk titik potong dua garis
+  function elim(k1, k2) {
+    const p = M.intersect(k1, k2);
+    if (!p) return 'Kedua garis sejajar sehingga tidak berpotongan.';
+    const L = [`Persamaan (1): ${eq(k1, '=')} · Persamaan (2): ${eq(k2, '=')}`];
+    if (k1.a === k2.a) {
+      const db = k1.b - k2.b, dc = k1.c - k2.c;
+      L.push(`Koefisien <i>x</i> sama, kurangkan (1) − (2): ${cf(db, 'y')} = ${fm(dc)} → <i>y</i> = <b>${fm(p[1])}</b>`);
+      L.push(`Substitusi ke (1): ${cf(k1.a, 'x')} + ${k1.b === 1 ? '' : fm(k1.b)}(${fm(p[1])}) = ${fm(k1.c)} → ${cf(k1.a, 'x')} = ${fm(k1.c - k1.b * p[1])} → <i>x</i> = <b>${fm(p[0])}</b>`);
+    } else if (k1.b === k2.b) {
+      const da = k1.a - k2.a, dc = k1.c - k2.c;
+      L.push(`Koefisien <i>y</i> sama, kurangkan (1) − (2): ${cf(da, 'x')} = ${fm(dc)} → <i>x</i> = <b>${fm(p[0])}</b>`);
+      L.push(`Substitusi ke (1): ${k1.a === 1 ? '' : fm(k1.a)}(${fm(p[0])}) + ${cf(k1.b, 'y')} = ${fm(k1.c)} → <i>y</i> = <b>${fm(p[1])}</b>`);
+    } else {
+      L.push(`Kalikan (1) dengan ${fm(k2.a)} dan (2) dengan ${fm(k1.a)} agar koefisien <i>x</i> sama, lalu kurangkan. Diperoleh <i>y</i> = <b>${fm(p[1])}</b>, kemudian <i>x</i> = <b>${fm(p[0])}</b>.`);
+    }
+    L.push(`Titik potong: <b>${pt(p)}</b>`);
+    return L.join('<br>');
+  }
+
+  // penyelesaian lengkap satu kasus (dipakai Lab Grafik & LKPD)
+  function caseSolution(C, opt = {}) {
+    const all = C.cons.concat(M.NONNEG);
+    const vs = M.vertices(all).sort((p, q) => p[0] - q[0] || p[1] - q[1]);
+    const out = [];
+    if (opt.vars !== false) {
+      out.push(h('p', { html: `<b>Variabel:</b> <i>x</i> = ${C.vars ? C.vars[0] : 'banyak ' + C.xItem}, <i>y</i> = ${C.vars ? C.vars[1] : 'banyak ' + C.yItem}.` }));
+      out.push(h('p', { html: '<b>Model matematika:</b><br>' + C.cons.map(k => `${k.icon} ${k.name}: ${k.orig ? k.orig + ' → ' : ''}${eq(k)}`).join('<br>') + '<br><i>x</i> ≥ 0, <i>y</i> ≥ 0 (banyaknya tidak mungkin negatif)' }));
+      out.push(h('p', { class: 'small muted', html: 'Di LKPD, bentuk asli (belum disederhanakan) juga diterima selama sebanding dan tandanya benar.' }));
+    }
+    C.cons.forEach((k, i) => {
+      const y0 = k.c / k.b, x0 = k.c / k.a, strict = k.op === '<' || k.op === '>';
+      const v0 = M.lhs(k, 0, 0), ok0 = M.sat(k, 0, 0);
+      out.push(h('div', { class: 'card soft', style: { margin: '0 0 10px' } },
+        h('b', { html: `Pertidaksamaan ${i + 1} (${k.icon} ${k.name}): ${eq(k)}` }),
+        h('p', { class: 'small', style: { margin: '6px 0 0' }, html:
+          `① Garis batas ${eq(k, '=')}.<br>` +
+          `&nbsp;&nbsp;&nbsp;<i>x</i> = 0 → ${cf(k.b, 'y')} = ${fm(k.c)} → <i>y</i> = ${fm(y0)} → titik <b>(0, ${fm(y0)})</b><br>` +
+          `&nbsp;&nbsp;&nbsp;<i>y</i> = 0 → ${cf(k.a, 'x')} = ${fm(k.c)} → <i>x</i> = ${fm(x0)} → titik <b>(${fm(x0)}, 0)</b><br>` +
+          `② Tanda ${M.opSym(k.op)} → <b>${strict ? 'garis putus-putus' : 'garis penuh'}</b> (titik pada garis ${strict ? 'tidak ' : ''}termasuk).<br>` +
+          `③ Uji titik (0, 0): ${subst(k, 0, 0)} = ${fm(v0)} ${M.opSym(k.op)} ${fm(k.c)} → <b>${ok0 ? 'benar' : 'salah'}</b>, ` +
+          `jadi daerah yang memenuhi adalah sisi yang ${ok0 ? '<b>memuat</b>' : '<b>tidak memuat</b>'} titik O (0, 0).` })));
+    });
+    out.push(h('p', { html: `<b>Daerah penyelesaian:</b> irisan semua arsiran di kuadran I (<i>x</i> ≥ 0, <i>y</i> ≥ 0), berupa segi-${vs.length} dengan titik pojok ${vs.map(pt).join(', ')}.` }));
+    if (C.cons.length >= 2) out.push(h('div', { class: 'feedback info', html: '<b>Titik pojok perpotongan kedua garis (eliminasi):</b><br>' + elim(C.cons[0], C.cons[1]) }));
+    return out;
+  }
+
+  function judgePoint(C, x, y) {
+    const rows = C.cons.map(k => {
+      const ok = M.sat(k, x, y), v = M.lhs(k, x, y);
+      return { ok, k, html: `${k.icon} ${k.name}: ${subst(k, x, y)} = ${fm(v)} ${ok ? M.opSym(k.op) : (k.op[0] === '<' ? '&gt;' : '&lt;')} ${fm(k.c)} ${ok ? '✅' : '❌'}` };
+    });
+    const ok = rows.every(r => r.ok);
+    return { ok, html: rows.map(r => r.html).join('<br>') + `<br>→ <b>${ok ? 'BISA' : 'TIDAK BISA'}</b>` + (ok ? ' (titik di dalam daerah penyelesaian)' : `, karena ${rows.filter(r => !r.ok).map(r => r.k.fail).join(' dan ')} (titik di luar daerah penyelesaian)`) };
+  }
+
   function kunci(host) {
-    const sec = (title, qs) => {
+    const F = M.CASES.farmasi;
+    const secs = [];
+    const nav = h('div', { class: 'tabs no-print', style: { flexWrap: 'wrap' } });
+    const sec = (id, title, ...kids) => {
+      const s = h('section', { id: 'k-' + id, style: { scrollMarginTop: '80px' } }, h('h3', { style: { margin: '22px 0 10px' } }, title), ...kids);
+      secs.push([id, title, s]);
+      return s;
+    };
+    const quizKey = (qs) => {
       const box = h('div');
-      host.appendChild(h('h3', { style: { margin: '18px 0 10px' } }, title));
-      host.appendChild(box);
       const ans = {}; qs.forEach(q => { ans[q.id] = M.keyAnswer(q); });
       M.quizReview(box, qs, ans);
-      box.querySelectorAll('.q-meta .tag').forEach((t, i) => { t.className = 'tag'; t.textContent = `Indikator ${qs[i].ind}`; });
+      box.querySelectorAll('.q-meta .tag').forEach((t, i) => { t.className = 'tag'; t.textContent = qs[i].ind ? `Indikator ${qs[i].ind}` : 'Kunci'; });
+      return box;
     };
-    host.appendChild(h('p', { class: 'muted' }, 'Jawaban benar ditandai hijau. Soal tes awal dan evaluasi dibuat setara per indikator agar kenaikannya bisa dibandingkan.'));
-    sec('📝 Tes Awal (5 soal)', M.PRE);
-    sec('🏁 Evaluasi (10 soal)', M.POST);
-    if (M.DIAG) sec('🩺 Kuis Prasyarat', M.DIAG);
+    const card = (title, ...kids) => M.card(null, title, ...kids);
+
+    host.appendChild(h('div', { class: 'row no-print' },
+      h('p', { class: 'muted', style: { margin: 0, flex: '1 1 260px' } }, 'Kunci jawaban dan pembahasan untuk semua soal dan aktivitas di MPI, diurutkan sesuai level. Jawaban benar ditandai hijau.'),
+      h('button', { class: 'btn btn-ghost btn-sm', onclick: () => window.print() }, '🖨️ Cetak / simpan PDF')));
+    host.appendChild(nav);
+
+    /* Level 1 */
+    sec('l1', '🩺 Level 1 · Kuis Prasyarat (asesmen diagnostik)', quizKey(M.DIAG),
+      card('Latihan "Pojok Ingat Lagi"',
+        h('p', { html: 'Siswa diminta mengetuk titik ' + M.POJOK_TARGETS.map(pt).join(', ') + ' secara berurutan.' }),
+        h('p', { class: 'small', html: 'Cara: angka pertama = langkah ke kanan pada sumbu X, angka kedua = langkah ke atas. Contoh (5, 0) tepat di sumbu X dan (0, 4) tepat di sumbu Y.' })));
+    sec('pre', '📝 Level 1 · Tes Awal (5 soal)', quizKey(M.PRE));
+
+    /* Level 2 */
+    const pem = judgePoint(F, 7, 3);
+    sec('l2', '💡 Level 2 · Pemantik Masalah',
+      card('Tebakan: pesanan 7 batch hand sanitizer dan 3 batch obat kumur',
+        h('p', { html: 'Jawaban: <b>Tidak bisa</b>.' }),
+        h('p', { html: `Etanol: 500(7) + 250(3) = 3.500 + 750 = <b>4.250 mL</b> &gt; 4.000 mL ❌<br>Mesin: 60(7) + 90(3) = 420 + 270 = <b>690 menit</b> ≤ 720 menit ✅` }),
+        h('p', { html: 'Kesimpulan: pesanan tidak bisa dipenuhi karena <b>etanolnya kurang 250 mL</b>, walaupun waktu mesinnya cukup.' }),
+        h('p', { class: 'small muted', html: 'Simulator tidak memiliki satu jawaban benar. Siswa bereksperimen, lalu diarahkan ke pertanyaan: bagaimana melihat semua kombinasi sekaligus? Jawabannya dengan grafik SPtLDV.' })));
+    void pem;
+
+    /* Level 3 */
+    const k1 = { a: 1, b: 1, c: 6, op: '<=', icon: '🔵', name: 'Garis biru' }, k2 = { a: 2, b: 1, c: 8, op: '<=', icon: '🔴', name: 'Garis merah muda' };
+    sec('l3', '📘 Level 3 · Konsep Dasar',
+      card('Permainan simbol: frasa → tanda',
+        h('div', { class: 'scroll-x' }, h('table', { class: 'tbl' },
+          h('thead', null, h('tr', null, h('th', null, 'Tanda'), h('th', null, 'Frasa yang benar'))),
+          h('tbody', null, M.OPS.map(o => h('tr', null, h('td', null, h('b', { style: { fontSize: '1.3rem' } }, o.t)),
+            h('td', null, M.PHRASES.filter(p => p.s === o.v).map(p => p.t).join(', '))))))),
+        h('p', { class: 'small', html: 'Ingat: "paling banyak / tidak lebih dari / maksimal" memuat <b>sama dengan</b> (≤), sedangkan "kurang dari / di bawah" <b>tidak</b> (&lt;).' })),
+      card('Kartu 4: uji titik untuk <span class="math"><i>x</i> + <i>y</i> ≤ 4</span>',
+        h('p', { html: 'Titik (1, 1): 1 + 1 = 2 ≤ 4 → memenuhi, jadi daerah yang diarsir adalah sisi garis yang memuat (1, 1), yaitu di bawah garis. Titik seperti (3, 3): 6 &gt; 4 → tidak memenuhi. Titik pada garis, misalnya (2, 2), ikut memenuhi karena tandanya ≤.' })),
+      card('Kartu 5: sistem <span class="math"><i>x</i> + <i>y</i> ≤ 6</span>, <span class="math">2<i>x</i> + <i>y</i> ≤ 8</span>, <i>x</i> ≥ 0, <i>y</i> ≥ 0',
+        ...caseSolution({ cons: [k1, k2] }, { vars: false })));
+
+    /* Level 4 */
+    sec('l4', '✍️ Level 4 · Dari Cerita ke Model',
+      card('A. Informasi penting (6 buah)',
+        h('p', { html: '<b>500 mL</b> dan <b>60 menit</b> (kebutuhan 1 batch hand sanitizer), <b>250 mL</b> dan <b>90 menit</b> (kebutuhan 1 batch obat kumur), <b>4 liter</b> (persediaan etanol), <b>12 jam</b> (batas waktu mesin).' }),
+        h('p', { class: 'small', html: 'Pengecoh: <b>Rp40.000</b>, <b>Rp35.000</b> (harga jual) dan <b>07.00</b> (jam buka). Ketiganya angka, tetapi tidak membatasi bahan atau waktu produksi.' })),
+      card('B. Variabel', h('p', { html: '<i>x</i> = banyak batch hand sanitizer, <i>y</i> = banyak batch obat kumur.' })),
+      card('C. Tabel informasi',
+        h('div', { class: 'scroll-x' }, h('table', { class: 'tbl' },
+          h('thead', null, h('tr', null, ['', 'Hand sanitizer (x)', 'Obat kumur (y)', 'Tersedia'].map(t => h('th', null, t)))),
+          h('tbody', null, h('tr', null, ['🧪 Etanol (mL)', '500', '250', '4.000'].map(t => h('td', null, t))), h('tr', null, ['⚙️ Waktu (menit)', '60', '90', '720'].map(t => h('td', null, t)))))),
+        h('p', { class: 'small', html: 'Konversi satuan: 4 liter = 4.000 mL, 12 jam = 12 × 60 = 720 menit.' })),
+      card('D. Model matematika',
+        h('p', { html: 'Etanol: 500<i>x</i> + 250<i>y</i> ≤ 4.000 → semua ruas dibagi 250 → <b>2<i>x</i> + <i>y</i> ≤ 16</b>' }),
+        h('p', { html: 'Mesin: 60<i>x</i> + 90<i>y</i> ≤ 720 → semua ruas dibagi 30 → <b>2<i>x</i> + 3<i>y</i> ≤ 24</b>' }),
+        h('p', { html: 'Tanda ≤ karena pemakaian tidak boleh melebihi persediaan. Syarat tambahan: pilihan <b>A</b>, yaitu <i>x</i> ≥ 0 dan <i>y</i> ≥ 0, karena banyak produk tidak mungkin negatif.' })));
+
+    /* Level 5 */
+    sec('l5', '📈 Level 5 · Lab Grafik (Unit Produksi Farmasi)',
+      card('Langkah lengkap', ...caseSolution(F, { vars: false })),
+      card('Eksplorasi slider (tidak dinilai)',
+        h('p', { html: 'Jika stok etanol atau waktu mesin <b>bertambah</b>, garis batas bergeser menjauhi O dan daerah penyelesaian <b>membesar</b>, sehingga pilihan produksi bertambah. Jika berkurang, daerah penyelesaian mengecil. Contoh: etanol 6 liter → 2<i>x</i> + <i>y</i> ≤ 24, sehingga titik pojok menjadi (0, 0), (12, 0), (0, 8).' })));
+
+    /* Level 6 */
+    sec('l6', '💬 Level 6 · Tafsirkan Hasil',
+      card('A. Ketuk dan tafsirkan (contoh)',
+        ...[[3, 3], [6, 4], [8, 1], [2, 7]].map(([x, y]) => h('p', { class: 'small', html: `<b>(${x}, ${y})</b>: ` + judgePoint(F, x, y).html }))),
+      card('B. Kembali ke pesanan awal (7, 3)',
+        h('p', { html: 'Jawaban: <b>A. Tidak bisa, karena etanolnya kurang</b>.<br>' + judgePoint(F, 7, 3).html })),
+      card('C. Contoh kesimpulan',
+        h('p', { html: 'Setiap titik di dalam daerah penyelesaian adalah kombinasi hand sanitizer dan obat kumur yang <b>bisa diproduksi</b> karena etanol dan waktu mesinnya cukup. Titik di luar daerah penyelesaian <b>tidak bisa</b> diproduksi karena melanggar minimal satu batasan.' }),
+        h('p', { class: 'small muted', html: 'Kriteria: menyebut arti titik di dalam DP dan di luar DP serta mengaitkannya dengan batasan (etanol/mesin).' })));
+
+    /* Level 7 */
+    const lk = ['klinik', 'lab', 'distribusi'].map((id, i) => {
+      const C = M.CASES[id], a = judgePoint(C, C.ask.pt[0], C.ask.pt[1]);
+      return card(`Kasus ${i + 1}: ${C.title} <span class="tag">Kelompok ${[i + 1, i + 4, i + 7].filter(n => n <= 8).join(', ')}</span>`,
+        h('div', { class: 'q-stim', html: C.story }),
+        ...caseSolution(C),
+        h('p', { html: `<b>Pertanyaan:</b> ${C.ask.q}` }),
+        h('div', { class: 'feedback ' + (a.ok ? 'ok' : 'bad'), html: a.html }),
+        h('p', { class: 'small', html: `<b>Contoh kesimpulan:</b> ${a.ok ? `Permintaan itu bisa dipenuhi karena titik ${pt(C.ask.pt)} berada di dalam daerah penyelesaian; semua batasan terpenuhi.` : `Permintaan itu tidak bisa dipenuhi karena titik ${pt(C.ask.pt)} berada di luar daerah penyelesaian; ${C.cons.filter(k => !M.sat(k, C.ask.pt[0], C.ask.pt[1])).map(k => k.fail).join(' dan ')}.`}` }));
+    });
+    sec('l7', '👥 Level 7 · LKPD Kelompok', ...lk);
+
+    /* Level 8 */
+    sec('l8', '🏁 Level 8 · Evaluasi (10 soal)', quizKey(M.POST));
+
+    /* Level 9 */
+    const pc = F.cons.concat([{ a: 0, b: 1, c: 6, op: '<=' }]);
+    const pv = M.vertices(pc.concat(M.NONNEG)).sort((p, q) => p[0] - q[0] || p[1] - q[1]);
+    const f = (x, y) => 30000 * x + 25000 * y, rp = v => 'Rp' + v.toLocaleString('id-ID');
+    const best = pv.reduce((a, b) => f(b[0], b[1]) > f(a[0], a[1]) ? b : a);
+    sec('l9', '🌟 Level 9 · Remedial & Pengayaan',
+      h('p', { class: 'muted small' }, 'Remedial: siswa hanya mendapat soal dari indikator yang belum tuntas (2 soal per indikator).'),
+      quizKey(M.REMED),
+      card('Pengayaan: keuntungan terbesar',
+        h('p', { html: 'Batasan: 2<i>x</i> + <i>y</i> ≤ 16, 2<i>x</i> + 3<i>y</i> ≤ 24, <i>y</i> ≤ 6, <i>x</i> ≥ 0, <i>y</i> ≥ 0. Fungsi tujuan <b>f(<i>x</i>, <i>y</i>) = 30.000<i>x</i> + 25.000<i>y</i></b>.' }),
+        h('div', { class: 'scroll-x' }, h('table', { class: 'tbl' },
+          h('thead', null, h('tr', null, h('th', null, 'Titik pojok'), h('th', null, 'Perhitungan'), h('th', null, 'Keuntungan'))),
+          h('tbody', null, pv.map(p => h('tr', null, h('td', null, pt(p)), h('td', null, `30.000(${p[0]}) + 25.000(${p[1]})`), h('td', { html: p === best ? `<b>${rp(f(p[0], p[1]))}</b> ✅` : rp(f(p[0], p[1])) })))))),
+        h('p', { html: `Titik (3, 6) diperoleh dari perpotongan 2<i>x</i> + 3<i>y</i> = 24 dengan <i>y</i> = 6 → 2<i>x</i> = 6 → <i>x</i> = 3. Titik (0, 6) dari <i>y</i> = 6 dengan sumbu Y.` }),
+        h('p', { html: `Jawaban: <b>${best[0]} batch hand sanitizer dan ${best[1]} batch obat kumur</b>, keuntungan terbesar <b>${rp(f(best[0], best[1]))}</b> (nilai optimum).` })),
+      card('Refleksi diri', h('p', { class: 'small', html: 'Tidak ada jawaban benar atau salah. Gunakan jawaban siswa untuk umpan balik dan tindak lanjut.' })));
+
+    secs.forEach(([id, title, s]) => {
+      nav.appendChild(h('button', { onclick: () => s.scrollIntoView({ behavior: 'smooth', block: 'start' }) }, title.split(' · ')[0] + ' ' + (title.split(' · ')[1] || '').split(' (')[0]));
+      host.appendChild(s);
+    });
   }
 
   /* ---------- keselarasan RPP ---------- */

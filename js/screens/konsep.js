@@ -3,12 +3,6 @@
   'use strict';
   const { h } = M;
 
-  const PHRASES = [
-    { t: 'paling banyak', s: '<=' }, { t: 'tidak lebih dari', s: '<=' }, { t: 'maksimal', s: '<=' },
-    { t: 'minimal', s: '>=' }, { t: 'sekurang-kurangnya', s: '>=' }, { t: 'paling sedikit', s: '>=' },
-    { t: 'kurang dari', s: '<' }, { t: 'di bawah', s: '<' },
-    { t: 'lebih dari', s: '>' }, { t: 'melebihi', s: '>' }
-  ];
 
   /* permainan seret-lepas (juga bisa ketuk-pilih lalu ketuk-kotak) */
   function sortGame(host, onDone) {
@@ -22,8 +16,8 @@
     }));
     const info = h('p', { class: 'small muted center' }, '👆 Seret frasa ke simbol yang tepat (atau ketuk frasa, lalu ketuk simbolnya).');
     host.append(info, pool, binsEl);
-    let sel = null, left = PHRASES.length, wrong = 0;
-    M.shuffle(PHRASES).forEach(p => {
+    let sel = null, left = M.PHRASES.length, wrong = 0;
+    M.shuffle(M.PHRASES).forEach(p => {
       const c = h('div', { class: 'chip-drag', role: 'button', tabindex: 0 }, p.t);
       c.__p = p;
       pool.appendChild(c);

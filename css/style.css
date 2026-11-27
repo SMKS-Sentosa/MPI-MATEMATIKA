@@ -469,3 +469,4 @@ svg.graph { max-height: 62vh; }
 .rpp-tbl td:first-child { min-width: 160px; }
 .guru-page .brand { min-width: 0; overflow: hidden; }
 .guru-page .brand small { overflow: hidden; text-overflow: ellipsis; }
+@media print { .guru-page .tabs, .guru-page .topbar { display: none !important; } .guru-page { padding-top: 0; } }

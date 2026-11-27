@@ -41,7 +41,7 @@ Buka `guru.html`. PIN bawaannya `1234`; ubah konstanta `PIN` di `js/guru.js`. PI
   2. Guru menempelkan kode-kode itu di halaman ini.
   3. Rata-rata kelas, kenaikan nilai tes awal → evaluasi, capaian per indikator, dan status tuntas/remedial langsung muncul.
   4. Klik **Unduh Excel (CSV)** untuk menyimpan rekapnya.
-- **Kunci & Pembahasan:** semua soal tes awal, evaluasi, dan prasyarat beserta jawabannya.
+- **Kunci & Pembahasan:** jawaban dan penjelasan untuk **semua** soal dan aktivitas, Level 1–9: kuis prasyarat, tes awal, pemantik, permainan simbol, cerita ke model, langkah Lab Grafik, tafsiran, tiga kasus LKPD, evaluasi, remedial, dan pengayaan. Bisa dicetak atau disimpan sebagai PDF.
 
 KKM diatur di `js/soal.js` (`M.KKM = 75`).
 
