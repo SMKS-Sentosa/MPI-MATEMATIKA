@@ -22,6 +22,7 @@
       const d = api.data;
       const C = M.CASES.farmasi;
       root.appendChild(M.head('Level 6 · Merefleksi', 'Apa Artinya? 💬', 'Indikator 5: menafsirkan daerah penyelesaian sesuai konteks.'));
+      root.appendChild(h('div', { class: 'row' }, M.materiLink('tafsir', 'Baca materi: menafsirkan DP')));
       const nr = M.nara(root, '<b>Ketuk titik mana saja</b> di grafik. Kamu akan langsung tahu apakah rencana produksi itu bisa dijalankan! 👆', 'senang');
 
       // ---------- A. jelajah titik ----------
