@@ -17,7 +17,7 @@ window.MPI = window.MPI || {};
     const panel = h('section', { class: 'card', style: { scrollMarginTop: '80px' } });
     const gw = h('div', { class: 'graph-wrap' });
     const legend = h('div', { class: 'legend' });
-    host.append(panel, gw);
+    host.append(h('div', { class: 'split' }, panel, gw));
     const g = new M.Graph(gw, Object.assign({}, C.view, { xName: C.xName, yName: C.yName, aria: 'Grafik ' + C.title }));
     gw.appendChild(legend);
     const all = () => C.cons.concat(M.NONNEG);

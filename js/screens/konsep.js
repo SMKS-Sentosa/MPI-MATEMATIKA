@@ -145,18 +145,20 @@
 
       // daftar isi
       const secEl = {};
-      root.appendChild(h('nav', { class: 'card toc', 'aria-label': 'Daftar isi materi' },
+      const body = h('div', { class: 'materi-body' });
+      const toc = h('nav', { class: 'card toc',  'aria-label': 'Daftar isi materi' },
         h('h3', null, '📑 Daftar Isi'),
         h('div', { class: 'toc-list' }, SECTIONS.map(([id, L, t]) => h('button', {
           type: 'button', class: 'toc-item', onclick: () => secEl[id] && secEl[id].scrollIntoView({ behavior: M.reduce() ? 'auto' : 'smooth', block: 'start' })
         }, h('b', null, L), h('span', null, t)))),
-        h('button', { class: 'toc-item game', type: 'button', onclick: () => game.scrollIntoView({ behavior: M.reduce() ? 'auto' : 'smooth', block: 'start' }) }, h('b', null, '🎮'), h('span', null, 'Uji pemahaman: Permainan Simbol'))));
+        h('button', { class: 'toc-item game', type: 'button', onclick: () => game.scrollIntoView({ behavior: M.reduce() ? 'auto' : 'smooth', block: 'start' }) }, h('b', null, '🎮'), h('span', null, 'Uji pemahaman: Permainan Simbol')));
+      root.appendChild(h('div', { class: 'materi-layout' }, toc, body));
 
       const sec = (id, ...kids) => {
         const [, L, t] = SECTIONS.find(s => s[0] === id);
         const c = h('section', { class: 'card materi', id: 'materi-' + id }, h('h3', null, h('span', { class: 'num' }, L), h('span', null, t)), ...kids);
         secEl[id] = c;
-        root.appendChild(c);
+        body.appendChild(c);
         return c;
       };
 
@@ -382,7 +384,7 @@
       // ---------- permainan ----------
       const gameHost = h('div');
       const game = M.card('🎮', 'Uji Pemahaman: Permainan Simbol', h('p', { class: 'small muted' }, 'Selesaikan permainan ini untuk menandai Level 3 selesai.'), gameHost);
-      root.appendChild(game);
+      body.appendChild(game);
       sortGame(gameHost, wrong => {
         nr.say(wrong === 0 ? 'Sempurna, tanpa salah sedikit pun! 🏆' : `Selesai! Kamu sempat salah ${wrong} kali, tapi berhasil membetulkannya. 💪`, 'bangga', 'ok');
         if (wrong <= 1) M.badge('simbol', '🔣', 'Jago Simbol');
