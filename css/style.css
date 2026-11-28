@@ -602,5 +602,12 @@ body {
   .side-guru { margin-top: auto; font-weight: 800; font-size: .85rem; color: var(--primary-dark); text-decoration: none; padding: 8px; border-radius: 10px; }
   .side-guru:hover { background: var(--surface-2); }
   #btnMenu { display: none; }
+  #toast { left: calc(50% + var(--side) / 2); }
+}
+@media (min-width: 1024px) {
+  /* tombol Periksa tetap menempel, tanpa strip putih selebar kartu */
+  .q-actions { background: transparent; backdrop-filter: none; -webkit-backdrop-filter: none; pointer-events: none; }
+  .q-actions > * { pointer-events: auto; }
+  .q-actions .btn-ghost { background: #fff; }
 }
 @media print { .side-map { display: none !important; } body { padding-left: 0 !important; } }
