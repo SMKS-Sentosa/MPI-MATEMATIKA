@@ -16,7 +16,7 @@
 
   const LEVELS = [
     ['beranda', '🏠', 'Beranda & tujuan'], ['kesiapan', '🩺', 'Cek kesiapan & tes awal'], ['pemantik', '💡', 'Pemantik masalah'],
-    ['konsep', '📘', 'Konsep dasar'], ['model', '✍️', 'Dari cerita ke model'], ['lab', '📈', 'Lab grafik'],
+    ['konsep', '📘', 'Materi pembelajaran'], ['model', '✍️', 'Dari cerita ke model'], ['lab', '📈', 'Lab grafik'],
     ['tafsir', '💬', 'Tafsirkan hasil'], ['lkpd', '👥', 'LKPD kelompok'], ['evaluasi', '🏁', 'Evaluasi'], ['refleksi', '🌟', 'Refleksi & tindak lanjut']
   ];
 
@@ -77,7 +77,7 @@
         h('thead', null, h('tr', null, h('th', null, 'Kegiatan RPP'), h('th', null, 'Level'), h('th', null, 'Menit'))),
         h('tbody', null, [
           ['Pendahuluan', 'Beranda, Cek Kesiapan, Pemantik', '10'],
-          ['Inti: memahami', 'Konsep Dasar', '10'],
+          ['Inti: memahami', 'Materi Pembelajaran', '10'],
           ['Inti: mengaplikasi', 'Dari Cerita ke Model, Lab Grafik', '25'],
           ['Inti: merefleksi', 'Tafsirkan Hasil', '10'],
           ['Inti: kelompok & presentasi', 'LKPD Kelompok', '20'],
@@ -276,16 +276,29 @@
 
     /* Level 3 */
     const k1 = { a: 1, b: 1, c: 6, op: '<=', icon: '🔵', name: 'Garis biru' }, k2 = { a: 2, b: 1, c: 8, op: '<=', icon: '🔴', name: 'Garis merah muda' };
-    sec('l3', '📘 Level 3 · Konsep Dasar',
+    sec('l3', '📘 Level 3 · Materi Pembelajaran',
+      card('Cek pemahaman di setiap subbab (tidak dinilai)',
+        h('div', { class: 'scroll-x' }, h('table', { class: 'tbl' },
+          h('thead', null, h('tr', null, h('th', null, 'Subbab'), h('th', null, 'Jawaban'), h('th', null, 'Alasan'))),
+          h('tbody', null, [
+            ['A. Pengertian', '3<i>x</i> + 2<i>y</i> ≥ 12', 'Dua variabel berpangkat satu dengan tanda ≥; pilihan lain berpangkat dua, berupa persamaan, atau satu variabel.'],
+            ['B. Arti tanda', '≤', '"Tidak lebih dari" berarti boleh sama atau kurang.'],
+            ['C. Model', '3<i>x</i> + 2<i>y</i> ≤ 60', '6 L = 6.000 mL → 300<i>x</i> + 200<i>y</i> ≤ 6.000 → dibagi 100.'],
+            ['D. Garis batas', '(5, 0)', '<i>y</i> = 0 → 4<i>x</i> = 20 → <i>x</i> = 5.'],
+            ['E. Uji titik', 'daerah yang tidak memuat O', 'Hasil uji (0 ≥ 12) salah, maka ambil seberangnya.'],
+            ['F. Sistem', '(3, 3) tidak termasuk DP', '3 + 3 = 6 ≤ 6 benar, tetapi 2(3) + 3 = 9 &gt; 8.'],
+            ['G. Tafsiran', '(4, 6) tidak bisa, waktu mesin kurang', 'Etanol 14 ≤ 16 ✅, mesin 2(4) + 3(6) = 26 &gt; 24 ❌.']
+          ].map(r => h('tr', null, r.map(c => h('td', { html: c }))))))),
+        h('p', { class: 'small muted', html: 'Contoh soal H (apotek kapsul dan puyer) sudah memuat pembahasan langkah demi langkah di halaman siswa: titik pojok (0, 0), (12, 0), (8, 6), (0, 10); pesanan (6, 8) tidak bisa karena waktu kurang.' })),
       card('Permainan simbol: frasa → tanda',
         h('div', { class: 'scroll-x' }, h('table', { class: 'tbl' },
           h('thead', null, h('tr', null, h('th', null, 'Tanda'), h('th', null, 'Frasa yang benar'))),
           h('tbody', null, M.OPS.map(o => h('tr', null, h('td', null, h('b', { style: { fontSize: '1.3rem' } }, o.t)),
             h('td', null, M.PHRASES.filter(p => p.s === o.v).map(p => p.t).join(', '))))))),
         h('p', { class: 'small', html: 'Ingat: "paling banyak / tidak lebih dari / maksimal" memuat <b>sama dengan</b> (≤), sedangkan "kurang dari / di bawah" <b>tidak</b> (&lt;).' })),
-      card('Kartu 4: uji titik untuk <span class="math"><i>x</i> + <i>y</i> ≤ 4</span>',
+      card('Subbab E: uji titik interaktif untuk <span class="math"><i>x</i> + <i>y</i> ≤ 4</span>',
         h('p', { html: 'Titik (1, 1): 1 + 1 = 2 ≤ 4 → memenuhi, jadi daerah yang diarsir adalah sisi garis yang memuat (1, 1), yaitu di bawah garis. Titik seperti (3, 3): 6 &gt; 4 → tidak memenuhi. Titik pada garis, misalnya (2, 2), ikut memenuhi karena tandanya ≤.' })),
-      card('Kartu 5: sistem <span class="math"><i>x</i> + <i>y</i> ≤ 6</span>, <span class="math">2<i>x</i> + <i>y</i> ≤ 8</span>, <i>x</i> ≥ 0, <i>y</i> ≥ 0',
+      card('Subbab F: sistem <span class="math"><i>x</i> + <i>y</i> ≤ 6</span>, <span class="math">2<i>x</i> + <i>y</i> ≤ 8</span>, <i>x</i> ≥ 0, <i>y</i> ≥ 0',
         ...caseSolution({ cons: [k1, k2] }, { vars: false })));
 
     /* Level 4 */
@@ -382,15 +395,15 @@
       ])));
     host.appendChild(M.card('📚', 'Materi Pembelajaran (Bagian D)',
       tbl(['Materi RPP', 'Di MPI'], [
-        ['1. Pengertian SPtLDV', 'Level 3, kartu 1 dan 5'], ['2. Bentuk umum PtLDV', 'Level 3, kartu 2'],
-        ['3. Menggambar garis batas', 'Level 3 kartu 3, Level 5 langkah 1–3'],
-        ['4. Menentukan daerah penyelesaian dengan metode grafik', 'Level 3 kartu 4–5, Level 5 langkah 4–6'],
-        ['5. Penerapan SPtLDV dalam permasalahan kontekstual', 'Level 2, 4, 6, 7 (konteks kesehatan: farmasi, klinik, laboratorium, distribusi obat)']
+        ['1. Pengertian SPtLDV', 'Level 3, subbab A'], ['2. Bentuk umum PtLDV', 'Level 3, subbab B (termasuk arti tanda dan aturan membalik tanda)'],
+        ['3. Menggambar garis batas', 'Level 3 subbab D, Level 5 langkah 1–3'],
+        ['4. Menentukan daerah penyelesaian dengan metode grafik', 'Level 3 subbab E–F, Level 5 langkah 4–6'],
+        ['5. Penerapan SPtLDV dalam permasalahan kontekstual', 'Level 3 subbab C, G, H; Level 2, 4, 6, 7 (konteks kesehatan: farmasi, klinik, laboratorium, distribusi obat)']
       ])));
     host.appendChild(M.card('🧩', 'Langkah Pembelajaran PBL (Bagian F)',
       tbl(['Kegiatan RPP', 'Waktu', 'Level MPI'], [
         ['<b>Pendahuluan:</b> kesiapan, tujuan, pertanyaan pemantik tentang bahan dan kapasitas produksi', '10 menit', '0 Beranda · 1 Cek Kesiapan · 2 Pemantik Masalah'],
-        ['<b>Inti (memahami):</b> mengamati masalah, konsep variabel, model, dan grafik', '65 menit', '3 Konsep Dasar'],
+        ['<b>Inti (memahami):</b> mengamati masalah, konsep variabel, model, dan grafik', '65 menit', '3 Materi Pembelajaran'],
         ['<b>Inti (mengaplikasi):</b> menyusun model, menggambar garis batas, menentukan DP', '', '4 Dari Cerita ke Model · 5 Lab Grafik'],
         ['<b>Inti (merefleksi):</b> menjelaskan makna DP, kerja kelompok, presentasi, penguatan guru', '', '6 Tafsirkan Hasil · 7 LKPD Kelompok'],
         ['<b>Penutup:</b> kesimpulan, evaluasi singkat, refleksi, tindak lanjut', '15 menit', '8 Evaluasi · 9 Refleksi & Tindak Lanjut']

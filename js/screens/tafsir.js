@@ -22,6 +22,7 @@
       const d = api.data;
       const C = M.CASES.farmasi;
       root.appendChild(M.head('Level 6 · Merefleksi', 'Apa Artinya? 💬', 'Indikator 5: menafsirkan daerah penyelesaian sesuai konteks.'));
+      root.appendChild(h('div', { class: 'row' }, M.materiLink('tafsir', 'Baca materi: menafsirkan DP')));
       const nr = M.nara(root, '<b>Ketuk titik mana saja</b> di grafik. Kamu akan langsung tahu apakah rencana produksi itu bisa dijalankan! 👆', 'senang');
 
       // ---------- A. jelajah titik ----------
@@ -29,7 +30,7 @@
       const out = h('div');
       const cnt = h('span', { class: 'tag' });
       const cA = M.card('A', 'Ketuk & tafsirkan', h('p', { class: 'small muted' }, 'Coba titik di dalam DP, di luar DP, dan tepat di garis.'), cnt, out);
-      root.append(cA, gw);
+      root.append(h('div', { class: 'split' }, cA, gw));
       const g = new M.Graph(gw, Object.assign({}, C.view, { xName: C.xName, yName: C.yName }));
       const all = C.cons.concat(M.NONNEG);
       C.cons.forEach(k => { g.addLine(k.id, k, { color: k.color, animate: false }); });

@@ -470,3 +470,55 @@ svg.graph { max-height: 62vh; }
 .guru-page .brand { min-width: 0; overflow: hidden; }
 .guru-page .brand small { overflow: hidden; text-overflow: ellipsis; }
 @media print { .guru-page .tabs, .guru-page .topbar { display: none !important; } .guru-page { padding-top: 0; } }
+
+/* ---------- materi pembelajaran ---------- */
+.materi > h3 { font-size: 1.25rem; }
+.materi > * + * { margin-top: 12px; }
+.mbox { border-radius: 14px; padding: 12px 14px; border: 2px solid var(--line); background: var(--surface); }
+.mbox-lbl { font-size: .78rem; font-weight: 900; letter-spacing: .03em; text-transform: uppercase; margin-bottom: 6px; color: var(--muted); }
+.mbox.def { background: var(--primary-soft); border-color: #9EDFD6; }
+.mbox.def .mbox-lbl { color: var(--primary-dark); }
+.mbox.note { background: #EEF3FE; border-color: #C9D8FB; }
+.mbox.note .mbox-lbl { color: #1E4BAE; }
+.mbox.warn { background: var(--warn-soft); border-color: #F2D27A; }
+.mbox.warn .mbox-lbl { color: #8A5A00; }
+.mbox.ok { background: var(--ok-soft); border-color: #A7DFBF; }
+.mbox.no { background: var(--bad-soft); border-color: #F3B1B8; }
+.mbox.ex { background: var(--surface-2); border-color: var(--line); }
+.mbox.ex .mbox-lbl { color: var(--primary-dark); }
+.mbox i, .quick i, .wsteps i, .steps-list i, .mistakes i { font-family: "Times New Roman", Georgia, serif; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+@media (max-width: 520px) { .two { grid-template-columns: 1fr; } }
+.steps-list, .mistakes { margin: 0; padding-left: 22px; display: grid; gap: 6px; }
+.wsteps { margin: 10px 0; padding-left: 22px; display: grid; gap: 8px; }
+.wsteps li { background: var(--surface); border-radius: 10px; padding: 8px 10px; animation: rise .4s cubic-bezier(.2,.8,.2,1) both; }
+.quick { border-top: 2px dashed var(--line); padding-top: 12px; }
+.quick .mbox-lbl { color: var(--c3); }
+.toc-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 8px; }
+.toc-item { display: flex; gap: 10px; align-items: center; text-align: left; padding: 10px 12px; border-radius: 12px; border: 2px solid var(--line); background: #fff; font-weight: 700; min-height: 48px; }
+.toc-item b { width: 28px; height: 28px; border-radius: 8px; display: grid; place-items: center; background: var(--primary); color: #fff; flex: none; }
+.toc-item.game { margin-top: 8px; width: 100%; border-style: dashed; }
+.toc-item.game b { background: var(--c3); }
+.materi-link { margin: 0 0 12px; }
+
+/* ---------- laptop & desktop ---------- */
+@media (min-width: 1024px) {
+  :root { --wide: 1000px; }
+  .wrap { max-width: calc(var(--wide) + 32px); padding-top: 24px; }
+  .topbar, .bottombar { padding-left: max(12px, calc((100vw - var(--wide)) / 2)); padding-right: max(12px, calc((100vw - var(--wide)) / 2)); }
+  .top-progress { max-width: 560px; margin: 0 auto; }
+  /* kartu langkah di kiri, grafik menempel di kanan */
+  .split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+  .split > .card { margin-bottom: 0; }
+  .split > .graph-wrap { position: sticky; top: calc(var(--top-h) + 12px); margin-bottom: 0; }
+  .split svg.graph { max-height: calc(100vh - var(--top-h) - var(--bot-h) - 90px); }
+  /* materi: daftar isi menempel di kiri */
+  .materi-layout { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 20px; align-items: start; }
+  .materi-layout > .toc { position: sticky; top: calc(var(--top-h) + 12px); max-height: calc(100vh - var(--top-h) - var(--bot-h) - 24px); overflow: auto; margin-bottom: 0; }
+  .materi-layout .toc-list { grid-template-columns: 1fr; gap: 6px; }
+  .materi-layout .toc-item { min-height: 36px; padding: 6px 8px; font-size: .84rem; line-height: 1.25; border-width: 1px; }
+  .materi-layout .toc h3 { font-size: 1rem; margin-bottom: 8px; }
+  .materi-layout .toc-item b { width: 24px; height: 24px; }
+  .materi-body > .card:first-child { margin-top: 0; }
+  .materi-body svg.graph { max-height: 52vh; }
+}

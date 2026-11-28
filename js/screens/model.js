@@ -18,6 +18,7 @@
       const d = api.data;
       d.stage = d.stage || 0;
       root.appendChild(M.head('Level 4 · Mengaplikasi', 'Dari Cerita ke Model ✍️', 'Indikator 1 & 2: menemukan informasi penting dan menyusun model matematika.'));
+      root.appendChild(h('div', { class: 'row' }, M.materiLink('model', 'Baca materi: menyusun model'), M.materiLink('tanda', 'Arti tanda')));
       const nr = M.nara(root, 'Matematikawan sejati mulai dari <b>membaca dengan teliti</b>. Temukan semua angka yang menjadi <b>batasan</b> di cerita berikut!', 'pikir');
 
       const cards = [];
