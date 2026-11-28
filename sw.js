@@ -1,6 +1,6 @@
 /* Service worker: membuat materi tetap bisa dibuka tanpa internet
    setelah dibuka sekali. Naikkan VERSION setiap kali file diperbarui. */
-const VERSION = 'mpi-sptldv-v10';
+const VERSION = 'mpi-sptldv-v11';
 const ASSETS = [
   './', './index.html', './guru.html', './manifest.webmanifest',
   './css/style.css',
@@ -11,7 +11,8 @@ const ASSETS = [
 ];
 
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(VERSION).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting()));
+  // cache: 'reload' agar tidak mengambil salinan lama dari cache HTTP browser
+  e.waitUntil(caches.open(VERSION).then(c => c.addAll(ASSETS.map(u => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', e => {
@@ -24,13 +25,24 @@ self.addEventListener('fetch', e => {
   const url = new URL(req.url);
   const isFont = url.hostname === 'fonts.googleapis.com' || url.hostname === 'fonts.gstatic.com';
   if (url.origin !== location.origin && !isFont) return;
-  // stale-while-revalidate: tampilkan dari cache, perbarui di belakang layar
+  // file aplikasi: utamakan jaringan agar pembaruan langsung tampil,
+  // pakai cache hanya saat offline. Font: utamakan cache.
   e.respondWith(caches.open(VERSION).then(async cache => {
-    const hit = await cache.match(req, { ignoreSearch: url.origin === location.origin });
-    const net = fetch(req).then(res => {
+    if (isFont) {
+      const hit = await cache.match(req);
+      if (hit) return hit;
+      const res = await fetch(req);
       if (res && (res.ok || res.type === 'opaque')) cache.put(req, res.clone());
       return res;
-    }).catch(() => hit);
-    return hit || net;
+    }
+    try {
+      const res = await fetch(req, { cache: 'no-cache' });
+      if (res && res.ok) cache.put(req, res.clone());
+      return res;
+    } catch (err) {
+      const hit = await cache.match(req, { ignoreSearch: true });
+      if (hit) return hit;
+      throw err;
+    }
   }));
 });
