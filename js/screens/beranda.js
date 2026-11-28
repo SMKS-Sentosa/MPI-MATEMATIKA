@@ -20,6 +20,9 @@
           h('div', { class: 'row small muted' }, h('span', null, '⏱️ 2 × 45 menit'), h('span', null, '🧩 Problem Based Learning'))),
         gWrap);
       root.appendChild(hero);
+      root.appendChild(h('div', { class: 'stats' },
+        [['🎯', '5', 'indikator'], ['🧭', '9', 'level belajar'], ['⏱️', '90', 'menit'], ['🏥', '4', 'konteks kesehatan']]
+          .map(([i, n, t]) => h('div', { class: 'stat' }, h('span', { class: 'si' }, i), h('b', null, n), h('small', null, t)))));
 
       // grafik demo yang hidup
       const g = new M.Graph(gWrap, { xmin: -1, xmax: 9, ymin: -1, ymax: 9, label: 2, aria: 'Contoh grafik daerah penyelesaian' });
@@ -85,7 +88,19 @@
         h('ul', { class: 'goal-list' }, goals.map((g2, i) => h('li', { style: { animationDelay: (i * 80) + 'ms' } }, h('b', null, g2[0]), h('span', { html: g2[1] }))))));
 
       // ---------- peta ----------
-      root.appendChild(M.card('🗺️', 'Peta Perjalanan Belajar', M.mapList()));
+      const META = M.LEVEL_META || {};
+      root.appendChild(M.card('🗺️', 'Peta Perjalanan Belajar',
+        h('div', { class: 'map-grid' }, M.screens.filter(s => s.id !== 'beranda').map((s, i) => {
+          const m = META[s.id] || {};
+          const b = h('button', { type: 'button', class: 'mg' + (S.done[s.id] ? ' done' : ''), onclick: () => M.goId(s.id) },
+            h('span', { class: 'mg-ico' }, s.icon),
+            h('small', null, 'Level ' + (i + 1) + (m.min ? ' · ' + m.min + ' mnt' : '')),
+            h('b', null, s.title),
+            h('span', { class: 'mg-desc' }, s.desc || ''),
+            S.done[s.id] ? h('span', { class: 'mg-ok' }, '✓') : null);
+          if (m.hue) b.style.setProperty('--hue', m.hue);
+          return b;
+        }))));
     }
   });
 })(window.MPI);

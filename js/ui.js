@@ -138,8 +138,34 @@ window.MPI = window.MPI || {};
   };
 
   /* ---------- kepala layar ---------- */
-  M.head = (kicker, title, sub) => h('div', { class: 'scr-head' },
-    h('span', { class: 'kicker' }, kicker), h('h2', { html: title }), sub ? h('p', { html: sub }) : null);
+  /* info tiap level: warna banner, perkiraan waktu (total 90 menit), indikator */
+  M.LEVEL_META = {
+    kesiapan: { hue: '#2F6FEB', min: 5, ind: 'Prasyarat' },
+    pemantik: { hue: '#E8840C', min: 5, ind: 'Orientasi masalah' },
+    konsep: { hue: '#0F9488', min: 10, ind: 'Indikator 1–5' },
+    model: { hue: '#7C3AED', min: 10, ind: 'Indikator 1 & 2' },
+    lab: { hue: '#2F6FEB', min: 15, ind: 'Indikator 3 & 4' },
+    tafsir: { hue: '#D63384', min: 10, ind: 'Indikator 5' },
+    lkpd: { hue: '#0E7490', min: 20, ind: 'Indikator 1–5' },
+    evaluasi: { hue: '#B45309', min: 10, ind: 'Indikator 1–5' },
+    refleksi: { hue: '#15985A', min: 5, ind: 'Tindak lanjut' }
+  };
+  M.head = (kicker, title, sub) => {
+    const def = (M.screens || []).find(s => s.id === M.curId) || {};
+    const meta = M.LEVEL_META[M.curId];
+    const el = h('div', { class: 'scr-head' + (meta ? ' banner' : '') },
+      h('div', { class: 'scr-text' },
+        h('span', { class: 'kicker' }, kicker),
+        h('h2', { html: meta ? title.replace(/\s*[\p{Extended_Pictographic}\uFE0F\u200D]+\s*$/u, '') : title }),
+        sub ? h('p', { html: sub }) : null,
+        meta ? h('div', { class: 'chips' },
+          h('span', { class: 'chip' }, '⏱️ ± ' + meta.min + ' menit'),
+          h('span', { class: 'chip' }, '🎯 ' + meta.ind),
+          M.state && M.state.done[M.curId] ? h('span', { class: 'chip ok' }, '✓ Selesai') : null) : null),
+      meta ? h('div', { class: 'scr-ico', 'aria-hidden': 'true' }, def.icon || '') : null);
+    if (meta) el.style.setProperty('--hue', meta.hue);
+    return el;
+  };
 
   /* ---------- kartu berurutan (membuka satu per satu) ---------- */
   M.card = (num, title, ...kids) => h('section', { class: 'card enter' },
