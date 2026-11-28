@@ -67,6 +67,7 @@ window.MPI = window.MPI || {};
     if (M.stopSpeak) M.stopSpeak();
     cur = i;
     const def = list[i];
+    M.curId = def.id;
     root.innerHTML = '';
     const scr = h('div', { class: 'screen', 'data-id': def.id });
     root.appendChild(scr);
@@ -92,6 +93,30 @@ window.MPI = window.MPI || {};
     const doneCount = list.filter(s => S.done[s.id]).length;
     document.getElementById('topBar').style.width = Math.round(doneCount / list.length * 100) + '%';
     document.getElementById('topLbl').textContent = `${def.icon} ${def.title}`;
+    paintSide();
+  }
+
+  /* ---------- panel peta belajar di samping (layar lebar) ---------- */
+  function paintSide() {
+    const side = document.getElementById('sideMap');
+    if (!side) return;
+    const doneCount = list.filter(s => S.done[s.id]).length;
+    const pct = Math.round(doneCount / list.length * 100);
+    side.innerHTML = '';
+    const ring = h('div', { class: 'ring' }, h('b', null, pct + '%'));
+    ring.style.setProperty('--p', pct);
+    side.append(
+      h('div', { class: 'side-head' },
+        ring,
+        h('div', null, h('b', null, 'Peta Belajar'),
+          h('small', null, S.profile ? S.profile.nama : 'Belum mengisi identitas'),
+          h('small', null, `${doneCount} dari ${list.length} selesai`))),
+      h('ol', { class: 'side-list' }, list.map((s, i) => h('li', null,
+        h('button', { type: 'button', class: (i === cur ? 'cur ' : '') + (S.done[s.id] ? 'done' : ''), 'aria-current': i === cur ? 'step' : null, onclick: () => go(i) },
+          h('span', { class: 'ico' }, s.icon),
+          h('span', { class: 'txt' }, h('small', null, i === 0 ? 'Mulai' : 'Level ' + i), s.title),
+          h('span', { class: 'st', 'aria-label': S.done[s.id] ? 'selesai' : null }, S.done[s.id] ? '✓' : ''))))),
+      h('a', { class: 'side-guru', href: 'guru.html' }, '👩‍🏫 Mode Guru'));
   }
   M.updateNav = updateNav;
 
