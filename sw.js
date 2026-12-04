@@ -1,6 +1,6 @@
 /* Service worker: membuat materi tetap bisa dibuka tanpa internet
    setelah dibuka sekali. Naikkan VERSION setiap kali file diperbarui. */
-const VERSION = 'mpi-sptldv-v14';
+const VERSION = 'mpi-sptldv-v15';
 const ASSETS = [
   './', './index.html', './guru.html', './manifest.webmanifest',
   './css/style.css',

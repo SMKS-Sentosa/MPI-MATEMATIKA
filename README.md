@@ -1,6 +1,6 @@
 # SPtLDV Farmasi: MPI untuk SMK Kesehatan
 
-Media Pembelajaran Interaktif (MPI) **Sistem Pertidaksamaan Linear Dua Variabel** untuk **kelas XI SMK Kesehatan** (SMKS Sentosa Cilawu), disusun berdasarkan RPP Program Peningkatan Kompetensi Numerasi (model *Problem Based Learning*, 2 × 45 menit).
+Media Pembelajaran Interaktif (MPI) **Sistem Pertidaksamaan Linear Dua Variabel** untuk **kelas X (Fase E) SMK Kesehatan** (SMKS Sentosa Cilawu), disusun berdasarkan RPP Program Peningkatan Kompetensi Numerasi (model *Problem Based Learning*, 2 × 45 menit).
 
 Siswa membantu **Unit Produksi Farmasi** sekolah menentukan berapa batch *hand sanitizer* dan *obat kumur antiseptik* yang bisa dibuat dengan etanol dan waktu mesin pengaduk yang terbatas. Mereka memodelkan masalahnya, menggambar grafiknya dengan **sentuhan jari**, lalu menafsirkan daerah penyelesaiannya. Semua level terbuka, sehingga siswa dan guru bebas memilih urutan.
 
