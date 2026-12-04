@@ -17,7 +17,8 @@
           h('span', { class: 'tag' }, '📐 Matematika · Kelas XI'),
           h('h1', { html: 'Unit Produksi <span>Farmasi</span>' }),
           h('p', { class: 'sub' }, 'Belajar Sistem Pertidaksamaan Linear Dua Variabel (SPtLDV) lewat masalah nyata di dunia kesehatan.'),
-          h('div', { class: 'row small muted' }, h('span', null, '⏱️ 2 × 45 menit'), h('span', null, '🧩 Problem Based Learning'))),
+          h('div', { class: 'row small muted' }, h('span', null, '⏱️ 2 × 45 menit'), h('span', null, '🧩 Problem Based Learning')),
+          M.qrButton ? M.qrButton() : null),
         gWrap);
       root.appendChild(hero);
       root.appendChild(h('div', { class: 'stats' },
