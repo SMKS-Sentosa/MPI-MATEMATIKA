@@ -1,10 +1,10 @@
 /* Service worker: membuat materi tetap bisa dibuka tanpa internet
    setelah dibuka sekali. Naikkan VERSION setiap kali file diperbarui. */
-const VERSION = 'mpi-sptldv-v11';
+const VERSION = 'mpi-sptldv-v12';
 const ASSETS = [
   './', './index.html', './guru.html', './manifest.webmanifest',
   './css/style.css',
-  './js/ui.js', './js/extras.js', './js/graph.js', './js/data.js', './js/app.js', './js/quiz.js', './js/soal.js', './js/soal-lain.js', './js/lab.js', './js/guru.js',
+  './js/ui.js', './js/extras.js', './js/graph.js', './js/data.js', './js/app.js', './js/quiz.js', './js/soal.js', './js/soal-lain.js', './js/lab.js', './js/guru.js', './js/cloud.js',
   './js/screens/beranda.js', './js/screens/kesiapan.js', './js/screens/pemantik.js', './js/screens/konsep.js',
   './js/screens/model.js', './js/screens/lab.js', './js/screens/tafsir.js', './js/screens/lkpd.js', './js/screens/evaluasi.js', './js/screens/refleksi.js',
   './icons/logo.png', './icons/logo-96.png', './icons/icon-192.png', './icons/icon-512.png'
@@ -15,7 +15,7 @@ self.addEventListener('install', e => {
 });
 
 self.addEventListener('activate', e => {
-  e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k !== VERSION).map(k => caches.delete(k)))).then(() => self.clients.claim()));
+  e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k.startsWith('mpi-sptldv-') && k !== VERSION).map(k => caches.delete(k)))).then(() => self.clients.claim()));
 });
 
 self.addEventListener('fetch', e => {
